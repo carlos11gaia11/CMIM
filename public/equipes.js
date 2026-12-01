@@ -10,14 +10,14 @@ $('team-grid').addEventListener('change',async e=>{const input=e.target;if(!inpu
 function deleteDialog(t){
  const d=document.createElement('dialog');d.className='pro-dialog';d.style.cssText='background:#18181d;color:#f4f4f5;border:1px solid #fd8180;border-radius:12px;padding:24px;max-width:min(440px,90vw)';
  const title=document.createElement('h2');title.textContent='Excluir '+t.name+'?';
- const note=document.createElement('p');note.textContent='Jogadores, convites e inscrições pendentes serão removidos. Inscrições aprovadas e partidas são protegidas.';
+ const note=document.createElement('p');note.textContent='Exclusão definitiva: todos os vínculos, convites, inscrições (inclusive aprovadas), partidas, resultados e histórico competitivo da equipe serão apagados. As contas dos jogadores serão preservadas. Esta ação não pode ser desfeita.';
  const message=document.createElement('p');message.setAttribute('role','status');
  const cancel=document.createElement('button');cancel.type='button';cancel.className='cmim-button ghost';cancel.textContent='Cancelar';
- const confirm=document.createElement('button');confirm.type='button';confirm.className='cmim-button';confirm.style.cssText='background:#a82e36;color:white;margin-left:8px';confirm.textContent='Confirmar exclusão';
+ const confirm=document.createElement('button');confirm.type='button';confirm.className='cmim-button';confirm.style.cssText='background:#a82e36;color:white;margin-left:8px';confirm.textContent='Excluir definitivamente';
  cancel.onclick=()=>d.close();d.addEventListener('close',()=>d.remove(),{once:true});
  confirm.onclick=async()=>{confirm.disabled=true;cancel.disabled=true;message.textContent='Excluindo equipe...';try{
  const rows=await a.call('/rest/v1/cmim_squads?id=eq.'+encodeURIComponent(t.id),{method:'DELETE',secure:true,headers:{Prefer:'return=representation'}});
- if(!Array.isArray(rows)||!rows.some(x=>x.id===t.id))throw Error('O banco não autorizou a exclusão. Verifique a inscrição aprovada, partidas ou a sessão de ADM.');
+ if(!Array.isArray(rows)||!rows.some(x=>x.id===t.id))throw Error('O banco não retornou a equipe excluída. Verifique se sua sessão possui permissão de ADM.');
  data.teams=data.teams.filter(x=>x.id!==t.id);render();$('team-status').textContent='Equipe excluída: '+t.name;d.close();try{await read()}catch{}
  }catch(err){message.textContent='Não foi possível excluir: '+err.message;message.style.color='#fd8180';confirm.disabled=false;cancel.disabled=false}};
  d.addEventListener('cancel',e=>{if(confirm.disabled)e.preventDefault()});d.append(title,note,message,cancel,confirm);document.body.append(d);d.showModal();
