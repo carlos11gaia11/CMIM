@@ -11,6 +11,8 @@
   const fmt = value => value ? new Date(value).toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}) : '—';
   const api = (name,args) => CMIMAuth.call('/rest/v1/rpc/'+name,{method:'POST',body:args,secure:true});
   const list = path => CMIMAuth.call('/rest/v1/'+path,{secure:true});
+  let rankCache=new Map(),rankKey='',rankLoaded=0;
+  const rankText=id=>{const r=rankCache.get(id);return r?r.rank_tier==='UNRANKED'?'Solo/Duo: sem elo':'Solo/Duo: '+r.rank_tier+' '+(r.division||'')+' · '+r.lp+' PDL':'Elo Riot não sincronizado';};
 
   function notice(message,bad=false){
     const node=$('message');node.hidden=false;node.textContent=message;node.className='notice'+(bad?' error':'');
@@ -52,6 +54,8 @@
           list('cmim_queue_picks?select=*&room_id=eq.'+id+'&order=pick_number.asc')
         ]);
       }else{state.entries=[];state.picks=[];}
+      const ids=[...new Set(state.entries.map(x=>x.user_id).filter(x=>/^[a-f0-9-]{36}$/i.test(x)))].sort();const key=ids.join(',');
+      if(key!==rankKey||Date.now()-rankLoaded>120000){try{const rows=ids.length?await list('cmim_riot_rank_snapshots?profile_id=in.('+key+')&select=profile_id,rank_tier,division,lp'):[];rankCache=new Map(rows.map(r=>[r.profile_id,r]));rankKey=key;rankLoaded=Date.now();}catch{}}
       render();
     } finally {state.loading=false;}
   }
@@ -105,7 +109,7 @@
       const players=membersFor(lane), cells=[...players];
       while(cells.length<limit)cells.push(null);
       return `<section class="lane-roster" aria-label="Participantes ${lane}"><h3>${lane}<span>${players.length}/${limit}</span></h3>${cells.map((p,i)=>p
-        ?`<div class="player-slot"><span class="player-icon">${lane[0]}</span><span class="player-meta"><strong title="${esc(p.nick)}">${esc(p.nick)} ${p.user_id===state.me?.id?'(você)':''}</strong><small><span class="tiny-dot ${p.status==='confirmed'?'active':'idle'}"></span>${p.status==='confirmed'?'Presença confirmada':'Aguardando confirmação'}</small></span><span class="player-tier">${esc(p.tier||'B')}</span></div>`
+        ?`<div class="player-slot"><span class="player-icon">${lane[0]}</span><span class="player-meta"><strong title="${esc(p.nick)}">${esc(p.nick)} ${p.user_id===state.me?.id?'(você)':''}</strong><small><span class="tiny-dot ${p.status==='confirmed'?'active':'idle'}"></span>${p.status==='confirmed'?'Presença confirmada':'Aguardando confirmação'}</small><small>${esc(rankText(p.user_id))}</small></span><span class="player-tier">${esc(p.tier||'B')}</span></div>`
         :`<div class="player-slot empty"><span class="player-icon">+</span><span class="player-meta"><strong>Vaga disponível</strong><small>Posição ${i+1} de ${limit}</small></span></div>`).join('')}</section>`;
     }).join('');
     laneOptions();
@@ -150,7 +154,7 @@
     const teamLanes=new Set(state.entries.filter(p=>p.side===turn).map(p=>p.lane));
     const available=state.entries.filter(e=>e.status==='confirmed'&&!e.side)
       .filter(e=>!four||(e.lane!==r.captain_lane&&!teamLanes.has(e.lane)));
-    $('available').innerHTML=available.map(p=>`<div class="player"><strong>${esc(p.nick)} <span class="tier">${esc(p.tier||'B')}</span></strong><small>${esc(p.lane||'Lane indefinida')}</small>${canPick?`<button type="button" class="pick-btn" data-pick="${p.user_id}">Escolher jogador</button>`:''}</div>`).join('')||'<p class="subtext">Nenhum jogador disponível para esta equipe.</p>';
+    $('available').innerHTML=available.map(p=>`<div class="player"><strong>${esc(p.nick)} <span class="tier">${esc(p.tier||'B')}</span></strong><small>${esc(p.lane||'Lane indefinida')}</small><small>${esc(rankText(p.user_id))}</small>${canPick?`<button type="button" class="pick-btn" data-pick="${p.user_id}">Escolher jogador</button>`:''}</div>`).join('')||'<p class="subtext">Nenhum jogador disponível para esta equipe.</p>';
     $('pickHistory').hidden=!four;
     $('pickHistory').innerHTML=four?'<b>Histórico do Snake Draft</b><div class="history-items">'+
       state.picks.map(p=>`<span>${p.pick_number}. ${esc(p.side)} · ${esc(p.nick)} ${p.automatic?'⚡ AUTO':''}</span>`).join('')+'</div>':'';
