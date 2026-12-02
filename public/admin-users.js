@@ -169,6 +169,7 @@ async function riotAction(body,button){
    for(const j of jobs)if(Object.hasOwn(counts,j.status))counts[j.status]++;
    const review=jobs.filter(j=>j.needs_review).length;const next=jobs.filter(j=>j.due_at).map(j=>Date.parse(j.due_at)).filter(Number.isFinite).sort((a,b)=>a-b)[0];
    feedback.textContent=jobs.length+' cadastrados · '+counts.synced+' sincronizados · '+counts.pending+' pendentes · '+counts.processing+' em processamento · '+counts.not_found+' contas não localizadas · '+counts.error+' erros · '+review+' para revisão.'+(next?' Próxima consulta prevista: '+new Date(next).toLocaleString('pt-BR')+'.':'');
+   if(result.riotKeyConfigured===false)feedback.textContent+=' Integração aguardando RIOT_API_KEY no Supabase.';
    const table=$('registered-riot-details');table.replaceChildren();const names=new Map(state.profiles.map(p=>[p.id,p.nick+'#'+p.tag]));
    for(const j of jobs.filter(j=>j.needs_review||j.status==='error'||j.status==='not_found')){
     const p=document.createElement('p');p.textContent=(names.get(j.profile_id)||j.profile_id)+' · '+(j.needs_review?'Revisar Tier CMIM · ':'')+j.status+(j.last_error?' · '+j.last_error:'');table.append(p);

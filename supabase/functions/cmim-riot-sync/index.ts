@@ -2,7 +2,7 @@
 const URL_BASE=Deno.env.get('SUPABASE_URL')??'';
 const PUBLISHABLE=Deno.env.get('SUPABASE_ANON_KEY')??JSON.parse(Deno.env.get('SUPABASE_PUBLISHABLE_KEYS')??'{}').default??'';
 const SERVICE=Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')??JSON.parse(Deno.env.get('SUPABASE_SECRET_KEYS')??'{}').default??'';
-const KEY=Deno.env.get('RIOT_API_KEY')??'', CRON=Deno.env.get('RIOT_SYNC_CRON_SECRET')??'';
+const KEY=Deno.env.get('RIOT_API_KEY')??'';
 const ORIGIN='https://carlos11gaia11.github.io';
 const cors={'Access-Control-Allow-Origin':ORIGIN,'Access-Control-Allow-Methods':'POST, OPTIONS','Access-Control-Allow-Headers':'authorization, apikey, content-type, x-cron-secret','Content-Type':'application/json','Cache-Control':'no-store'};
 const out=(code:number,data:unknown)=>new Response(JSON.stringify(data),{status:code,headers:cors});
@@ -39,7 +39,7 @@ Deno.serve(async req=>{
  try{
   const body=await req.json();
   if(body.action==='worker'){
-   if(!CRON||req.headers.get('x-cron-secret')!==CRON)return out(403,{error:'Acesso negado'});
+   const ticket=req.headers.get('x-cron-secret');if(!ticket||!await db('rpc/cmim_riot_redeem_ticket',{p_token:ticket}))return out(403,{error:'Acesso negado'});
    if(!KEY)return out(503,{error:'RIOT_API_KEY não configurada'});
    const jobs=await db('rpc/cmim_riot_claim',{});let synced=0,failed=0,block=0;
    for(const j of jobs){
@@ -65,7 +65,7 @@ Deno.serve(async req=>{
   if(body.action==='status'){
    if(!admin)return out(403,{error:'Acesso negado'});
    const jobs=await db('cmim_riot_sync_jobs?select=profile_id,status,due_at,last_success_at,last_error,needs_review&order=due_at&limit=1000');
-   return out(200,{jobs});
+   return out(200,{jobs,riotKeyConfigured:Boolean(KEY)});
   }
   if(body.action==='enqueue_all'){
    if(!admin)return out(403,{error:'Acesso negado'});

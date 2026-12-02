@@ -104,11 +104,11 @@ end; $$;
 revoke all on function public.cmim_riot_finish(uuid,uuid,jsonb) from public,anon,authenticated;
 grant execute on function public.cmim_riot_finish(uuid,uuid,jsonb) to service_role;
 create or replace function public.cmim_riot_enqueue_all(p_teams_only boolean default false) returns integer
-language plpgsql security invoker set search_path='' as $
+language plpgsql security invoker set search_path='' as $$
 declare affected integer;
 begin update public.cmim_riot_sync_jobs j set status='pending',due_at=now()
 where (j.lease_until is null or j.lease_until<now()) and (not p_teams_only or exists(select 1 from public.cmim_squad_members m where m.user_id=j.profile_id));
-get diagnostics affected=row_count;return affected;end; $;
+get diagnostics affected=row_count;return affected;end; $$;
 revoke all on function public.cmim_riot_enqueue_all(boolean) from public,anon,authenticated;
 grant execute on function public.cmim_riot_enqueue_all(boolean) to service_role;
 commit;

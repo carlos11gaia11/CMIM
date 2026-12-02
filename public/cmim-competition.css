@@ -76,3 +76,5 @@ body.cmim-competition-ui.cmim-homepage .hero{min-height:0!important;padding-bloc
  .cmim-riot-panel{padding:14px}
 }
 @media(prefers-reduced-motion:reduce){.cmim-competition-ui *, .cmim-competition-ui *::before,.cmim-competition-ui *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.cmim-riot-chart{border:1px solid #34343f;border-radius:8px;background:#111116;padding:12px;margin:14px 0}.cmim-riot-chart svg{display:block;width:100%;max-height:240px}.cmim-riot-grid img{border-radius:6px;object-fit:cover}
