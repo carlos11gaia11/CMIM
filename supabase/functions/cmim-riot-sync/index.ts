@@ -46,7 +46,7 @@ Deno.serve(async req=>{
     let payload:any;
     if(block)payload={status:'error',error:'Pausa da Riot',retry_seconds:block};
     else try{payload=await processJob(j);}
-    catch(e){const status=e instanceof RiotError?e.status:0;const retry=e instanceof RiotError?e.retry:900;payload={status:status===404?'not_found':'error',error:status?'Riot HTTP '+status:'Resposta/conexão inválida',retry_seconds:retry};if([401,403,429].includes(status))block=retry;}
+    catch(e){const status=e instanceof RiotError?e.status:0;const retry=e instanceof RiotError?e.retry:900;payload={status:status===404?'not_found':'error',error:status?'Riot HTTP '+status:'Resposta/conexão inválida',retry_seconds:retry,pause:[401,403,429].includes(status)};if([401,403,429].includes(status))block=retry;}
     try{const ok=await db('rpc/cmim_riot_finish',{p_profile:j.profile_id,p_lease:j.lease_token,p_data:payload});if(ok&&payload.status==='synced')synced++;else failed++;}
     catch{failed++;try{await db('rpc/cmim_riot_finish',{p_profile:j.profile_id,p_lease:j.lease_token,p_data:{status:'error',error:'Não foi possível salvar a conta; verifique duplicidade ou schema',retry_seconds:3600}});}catch{/* lease expires safely */}}
    }
@@ -69,8 +69,7 @@ Deno.serve(async req=>{
   }
   if(body.action==='enqueue_all'){
    if(!admin)return out(403,{error:'Acesso negado'});
-   const now=new Date().toISOString();const rows=await db('cmim_riot_sync_jobs?or=(lease_until.is.null,lease_until.lt.'+enc(now)+')',{status:'pending',due_at:now},'PATCH');
-   return out(202,{queued:rows.length});
+   const count=await db('rpc/cmim_riot_enqueue_all',{p_teams_only:body.teamsOnly===true});return out(202,{queued:count});
   }
   return out(400,{error:'Ação desconhecida'});
  }catch{return out(502,{error:'Não foi possível concluir a operação. Os últimos dados válidos foram preservados.'});}

@@ -83,6 +83,7 @@ begin
  if not found then return false;end if;
  actual_status:=p_data->>'status';
  if actual_status<>'synced' then
+  if coalesce((p_data->>'pause')::boolean,false) then update public.cmim_riot_worker_lock set next_run=greatest(next_run,now()+make_interval(secs=>greatest(60,least(86400,coalesce((p_data->>'retry_seconds')::integer,900))))) where id=1;end if;
   update public.cmim_riot_sync_jobs set status=case when actual_status='not_found' then 'not_found' else 'error' end,
   last_error=left(p_data->>'error',200),due_at=now()+make_interval(secs=>greatest(60,least(86400,coalesce((p_data->>'retry_seconds')::integer,900)))),lease_until=null,lease_token=null
   where profile_id=p_profile;return true;
@@ -102,4 +103,12 @@ begin
 end; $$;
 revoke all on function public.cmim_riot_finish(uuid,uuid,jsonb) from public,anon,authenticated;
 grant execute on function public.cmim_riot_finish(uuid,uuid,jsonb) to service_role;
+create or replace function public.cmim_riot_enqueue_all(p_teams_only boolean default false) returns integer
+language plpgsql security invoker set search_path='' as $
+declare affected integer;
+begin update public.cmim_riot_sync_jobs j set status='pending',due_at=now()
+where (j.lease_until is null or j.lease_until<now()) and (not p_teams_only or exists(select 1 from public.cmim_squad_members m where m.user_id=j.profile_id));
+get diagnostics affected=row_count;return affected;end; $;
+revoke all on function public.cmim_riot_enqueue_all(boolean) from public,anon,authenticated;
+grant execute on function public.cmim_riot_enqueue_all(boolean) to service_role;
 commit;
