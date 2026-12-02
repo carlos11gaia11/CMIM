@@ -7,16 +7,16 @@ const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY") ??
 const RIOT_KEY = Deno.env.get("RIOT_API_KEY") ?? "";
 const PLATFORM = (Deno.env.get("RIOT_PLATFORM") ?? "br1").toLowerCase();
 const ELOS: Record<string, [string, string]> = {
-  CHALLENGER: ["DESAFIANTE", "S"],
-  GRANDMASTER: ["GRAO_MESTRE", "S"],
-  MASTER: ["MESTRE", "S"],
+  CHALLENGER: ["DESAFIANTE", "A+"],
+  GRANDMASTER: ["GRAO_MESTRE", "A+"],
+  MASTER: ["MESTRE", "A+"],
   DIAMOND: ["DIAMANTE", "A"],
   EMERALD: ["ESMERALDA", "B"],
   PLATINUM: ["PLATINA", "C"],
-  GOLD: ["OURO", "D"],
-  SILVER: ["PRATA", "E"],
-  BRONZE: ["BRONZE", "F"],
-  IRON: ["FERRO", "F"],
+  GOLD: ["OURO", "C"],
+  SILVER: ["PRATA", "C"],
+  BRONZE: ["BRONZE", "C"],
+  IRON: ["FERRO", "C"],
 };
 const ORIGIN = "https://carlos11gaia11.github.io";
 function cors(req: Request) {
@@ -143,14 +143,14 @@ Deno.serve(async (req: Request) => {
   if(apply && snapshots.length){const response=await fetch(URL_BASE+'/rest/v1/cmim_riot_rank_snapshots?on_conflict=profile_id',{method:'POST',headers:{...adminHeaders,Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(snapshots)});if(!response.ok)return respond(req,502,{error:'Falha ao salvar elos oficiais.'});}
   if (apply && !teamsOnly) {
     for (const u of updates) {
-      if (u.profile.current_elo === u.elo && u.profile.tier === u.tier) continue;
+      if (u.profile.current_elo === u.elo) continue;
       const response = await fetch(URL_BASE + "/rest/v1/cmim_profiles?id=eq." + encodeURIComponent(u.profile.id), {
         method:"PATCH",
         headers:{...adminHeaders, "Prefer":"return=minimal"},
-        body:JSON.stringify({current_elo:u.elo, tier:u.tier, updated_at:new Date().toISOString()}),
+        body:JSON.stringify({current_elo:u.elo, updated_at:new Date().toISOString()}),
       });
       if (!response.ok) {
-        return respond(req, 502, {error:"Não foi possível salvar todos os tiers; parte das alterações pode ter sido aplicada.", changed, profile:u.profile.nick});
+        return respond(req, 502, {error:"Não foi possível salvar todos os elos; parte das alterações pode ter sido aplicada.", changed, profile:u.profile.nick});
       }
       changed++;
     }
@@ -161,10 +161,10 @@ Deno.serve(async (req: Request) => {
     changed, noSolo:withoutSolo, notFound, failed:failure,
     classifications:updates.map(u => ({
       riotId:u.profile.nick + "#" + u.profile.tag, previousElo:u.profile.current_elo,
-      previousTier:u.profile.tier, elo:u.elo, tier:u.tier, division:u.division,
+      previousTier:u.profile.tier, elo:u.elo, tier:u.profile.tier, suggestedTier:u.tier, division:u.division,
       lp:u.lp, wins:u.wins, losses:u.losses,
-      changed: u.profile.current_elo !== u.elo || u.profile.tier !== u.tier,
+      changed: u.profile.current_elo !== u.elo,
     })),
-    note:"Somente Solo/Duo BR1. initial_tier, vínculos e resultados não foram alterados."
+    note:"Somente Solo/Duo BR1. tier, initial_tier, vínculos e resultados não foram alterados."
   });
 });
