@@ -73,7 +73,7 @@ async function fetchData({throwOnError=false}={}){
   ]);
   const allRankPlayers=rankRows?.[0]?.data?.players;
   if(!Array.isArray(allRankPlayers))throw Error('Não foi possível carregar a lista completa de jogadores do Ranking oficial.');
-  Object.assign(state,{profiles,private:priv,defs,roles,rank:allRankPlayers,ready:true});render();if(selectedRegisteredId&&profiles.some(p=>p.id===selectedRegisteredId))openRegistered(selectedRegisteredId);status(profiles.length+' usuários cadastrados, '+defs.length+' cargos.');
+  Object.assign(state,{profiles,private:priv,defs,roles,rank:allRankPlayers,ready:true});render();if(selectedRegisteredId&&profiles.some(p=>p.id===selectedRegisteredId))openRegistered(selectedRegisteredId);status(profiles.length+' usuários cadastrados, '+defs.length+' cargos.');void riotAction({action:'status'});
  }catch(e){status('Erro ao carregar usuários: '+e.message,true);if(throwOnError)throw e}
 }
 let selectedRegisteredId=null;
@@ -172,10 +172,11 @@ async function riotAction(body,button){
    if(result.riotKeyConfigured===false)feedback.textContent+=' Integração aguardando RIOT_API_KEY no Supabase.';
    const table=$('registered-riot-details');table.replaceChildren();const names=new Map(state.profiles.map(p=>[p.id,p.nick+'#'+p.tag]));
    for(const j of jobs.filter(j=>j.needs_review||j.status==='error'||j.status==='not_found')){
-    const p=document.createElement('p');p.textContent=(names.get(j.profile_id)||j.profile_id)+' · '+(j.needs_review?'Revisar Tier CMIM · ':'')+j.status+(j.last_error?' · '+j.last_error:'');table.append(p);
+    const p=document.createElement('p');p.textContent=(names.get(j.profile_id)||j.profile_id)+' · '+(j.needs_review?'Revisar Tier CMIM · ':'')+j.status+(j.last_error?' · '+j.last_error:'');if(j.needs_review){const b=document.createElement('button');b.type='button';b.className='admin-main-button';b.textContent='Marcar revisão concluída';b.addEventListener('click',async()=>{if(!confirm('Confirmar que o conselho avaliou este jogador? O tier não será modificado por este botão.'))return;b.disabled=true;await riotAction({action:'resolve_review',profile_id:j.profile_id},b);await riotAction({action:'status'});});p.append(' ',b);}table.append(p);
    }
    if(!table.childElementCount)table.textContent='Nenhuma pendência identificada.';
-  }else feedback.textContent=(typeof result.queued==='number'?result.queued+' jogadores enviados à fila.':'Jogador enviado à fila.')+' Os dados serão atualizados após consulta real à Riot.';
+  }else if(body.action==='resolve_review')feedback.textContent='Revisão registrada. Tier CMIM preservado.';
+  else feedback.textContent=(typeof result.queued==='number'?result.queued+' jogadores enviados à fila.':'Jogador enviado à fila.')+' Os dados serão atualizados após consulta real à Riot.';
  }catch(e){feedback.textContent='Integração não disponível: '+e.message;}
  finally{if(button)saving(button,false);}
 }

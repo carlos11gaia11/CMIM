@@ -24,8 +24,8 @@ async function load(){
    if(!history?.length){caption.textContent='Nenhuma evolução registrada ainda.';return;}
    const order=['UNRANKED','IRON','BRONZE','SILVER','GOLD','PLATINUM','EMERALD','DIAMOND','MASTER','GRANDMASTER','CHALLENGER'],divisions=['IV','III','II','I'];
    const score=x=>order.indexOf(x.rank_tier)*10000+(divisions.indexOf(x.division)+1)*1000+Number(x.lp||0);
-   const peak=history.reduce((best,x)=>score(x)>score(best)?x:best,history[0]);
-   caption.textContent='Maior elo nas últimas '+history.length+' consultas: '+(labels[peak.rank_tier]||peak.rank_tier)+' '+(peak.division||'')+' · '+peak.lp+' PDL.';
+   const peak=row.peak_tier?{rank_tier:row.peak_tier,division:row.peak_division,lp:row.peak_lp}:history.reduce((best,x)=>score(x)>score(best)?x:best,history[0]);
+   caption.textContent=(row.peak_tier?'Maior elo desde o início do monitoramento: ':'Maior elo nas consultas disponíveis: ')+(labels[peak.rank_tier]||peak.rank_tier)+' '+(peak.division||'')+' · '+peak.lp+' PDL.';
    const table=document.createElement('table');table.className='cmim-table';const head=document.createElement('thead'),tr=document.createElement('tr');for(const h of ['Data','Elo','PDL']){const th=document.createElement('th');th.textContent=h;tr.append(th);}head.append(tr);table.append(head);
    const tbody=document.createElement('tbody');for(const x of history.slice(0,30)){const row=document.createElement('tr');for(const v of [new Date(x.synced_at).toLocaleDateString('pt-BR'),(labels[x.rank_tier]||x.rank_tier)+' '+(x.division||''),x.rank_tier==='UNRANKED'?'—':x.lp]){const td=document.createElement('td');td.textContent=String(v);row.append(td);}tbody.append(row);}table.append(tbody);const ranked=history.filter(x=>x.rank_tier!=='UNRANKED').reverse();
    if(ranked.length>1){

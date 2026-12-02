@@ -67,6 +67,10 @@ Deno.serve(async req=>{
    const jobs=await db('cmim_riot_sync_jobs?select=profile_id,status,due_at,last_success_at,last_error,needs_review&order=due_at&limit=1000');
    return out(200,{jobs,riotKeyConfigured:Boolean(KEY)});
   }
+  if(body.action==='resolve_review'){
+   if(!admin||typeof body.profile_id!=='string'||!uuid.test(body.profile_id))return out(403,{error:'Acesso negado'});
+   const rows=await db('cmim_riot_sync_jobs?profile_id=eq.'+enc(body.profile_id),{needs_review:false,provisional_pending:false},'PATCH');return rows.length?out(200,{resolved:true}):out(404,{error:'Jogador não encontrado'});
+  }
   if(body.action==='enqueue_all'){
    if(!admin)return out(403,{error:'Acesso negado'});
    const count=await db('rpc/cmim_riot_enqueue_all',{p_teams_only:body.teamsOnly===true});return out(202,{queued:count});
