@@ -1,0 +1,82 @@
+/* CMIM Competition UI — scoped opt-in. Statistics, draft and reports keep their original appearance. */
+html{color-scheme:dark;scroll-padding-top:90px}
+body.cmim-competition-ui{
+ --arena-bg:#101014;--arena-surface:#17171d;--arena-raised:#202027;--arena-border:#34343f;
+ --arena-text:#f4f4f6;--arena-muted:#b6b6c2;--arena-accent:#ffe134;--arena-radius:10px;
+ --cmim-void:var(--arena-bg);--cmim-ink:var(--arena-surface);--cmim-panel:var(--arena-raised);
+ --cmim-edge:var(--arena-border);--cmim-gold:var(--arena-accent);--cmim-cream:var(--arena-text);--cmim-mist:var(--arena-muted);
+ --bg:var(--arena-bg);--panel:var(--arena-surface);--line:var(--arena-border);--gold:var(--arena-accent);
+ background:var(--arena-bg)!important;background-image:none!important;color:var(--arena-text);
+ font-variant-numeric:tabular-nums;
+}
+.cmim-competition-ui :where(main,.cmim-shell,.cv-shell,.cmim-detail-shell){min-width:0}
+.cmim-competition-ui :where(.cmim-shell,.cv-shell,.cmim-detail-shell){max-width:1440px;margin-inline:auto}
+.cmim-competition-ui :where(h1,h2,h3){text-wrap:balance}
+.cmim-competition-ui :where(h1){letter-spacing:-.025em;line-height:1.04}
+.cmim-competition-ui :where(p,li,td,th){overflow-wrap:anywhere}
+.cmim-competition-ui :where(.cmim-muted,.cv-muted,.field-help,.cmim-detail-empty){color:var(--arena-muted)!important}
+body.cmim-competition-ui :where(.cmim-card,.cv-panel,.cmim-detail-card,.cmim-cup,.cmim-match,.admin-card,.panel,.cmim-pulse-stat,.cmim-quick-card,.cmim-league-card,.cmim-division-card,.tool){
+ background:var(--arena-surface)!important;border-color:var(--arena-border)!important;border-radius:var(--arena-radius)!important;box-shadow:none!important
+}
+.cmim-competition-ui :where(.cmim-card,.cv-panel,.admin-card,.cmim-detail-card){min-width:0}
+body.cmim-competition-ui :where(.cmim-hero,.cv-hero,.cmim-detail-hero,.cmim-league-header){
+ background:var(--arena-surface)!important;border:1px solid var(--arena-border);border-left:3px solid var(--arena-accent);
+ border-radius:var(--arena-radius);padding:clamp(20px,3vw,44px);margin-bottom:24px;box-shadow:none!important
+}
+.cmim-competition-ui :where(.cmim-hero,.cv-hero,.cmim-detail-hero,.cmim-league-header) h1{font-size:clamp(32px,5vw,68px)!important;line-height:.99}
+.cmim-competition-ui :where(.cmim-hero,.cv-hero,.cmim-detail-hero,.cmim-league-header) p{max-width:74ch;line-height:1.6}
+body.cmim-competition-ui .cmim-unified-nav{background:#141419!important;border-bottom:1px solid var(--arena-border);backdrop-filter:none}
+.cmim-competition-ui .cmim-nav-inner{min-height:64px;max-width:1480px}
+.cmim-competition-ui .cmim-nav-brand img{width:40px;height:40px}
+.cmim-competition-ui #cmim-nav-links a[aria-current=page]{box-shadow:inset 0 -2px var(--arena-accent);border-radius:4px}
+.cmim-competition-ui :where(.cmim-button,.cv-button,.admin-main-button,.button){border-radius:7px;min-height:40px;letter-spacing:.01em}
+.cmim-competition-ui :where(.cmim-button:not(.ghost),.cv-button.primary,.button.primary){box-shadow:none!important}
+.cmim-competition-ui :where(a,button,input,select,textarea,summary):focus-visible{outline:2px solid var(--arena-accent)!important;outline-offset:3px}
+.cmim-competition-ui :where(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea){
+ color:var(--arena-text);background-color:#121217;border-color:#41414d;border-radius:7px;max-width:100%;
+}
+.cmim-competition-ui :where(input,select,textarea)::placeholder{color:#a2a2af}
+.cmim-competition-ui :where(button,a,input,select,textarea,summary){transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s}
+.cmim-competition-ui :where(button:disabled){opacity:.55;cursor:not-allowed}
+.cmim-competition-ui :where(.cmim-table-wrap,.cv-table-wrap,.table-wrap,.cmim-bracket){max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.cmim-competition-ui :where(table){font-variant-numeric:tabular-nums}
+.cmim-competition-ui :where(.cmim-table,.cv-table,.roster-table,.admin-table) th{background:#23232b!important;color:#d6d6df!important;letter-spacing:.055em}
+.cmim-competition-ui :where(.cmim-table,.cv-table,.roster-table,.admin-table) td{border-color:#303039!important}
+.cmim-competition-ui :where(.cmim-table,.cv-table,.roster-table,.admin-table) tbody tr:hover td{background:#ffffff06}
+.cmim-competition-ui :where(.cmim-portrait,.player-avatar,.cmim-detail-player img){border-radius:8px;object-fit:cover}
+.cmim-competition-ui :where(.cmim-detail-card,.cmim-match,.cmim-detail-match){border-color:var(--arena-border)!important}
+.cmim-competition-ui .cmim-motion-progress{height:2px;background:var(--arena-accent);box-shadow:none}
+.cmim-competition-ui .cmim-reveal-ready{animation:none!important}
+.cmim-competition-ui :where(dialog){background:var(--arena-surface);color:var(--arena-text);border:1px solid var(--arena-border);border-radius:12px;max-width:min(92vw,640px)}
+.cmim-competition-ui dialog::backdrop{background:#070709cf}
+body.cmim-competition-ui.cmim-homepage .hero{min-height:0!important;padding-block:clamp(30px,5vw,72px)!important;gap:clamp(20px,4vw,56px)}
+.cmim-competition-ui.cmim-homepage .hero:before{display:none!important}
+.cmim-competition-ui.cmim-homepage .hero h1{font-size:clamp(46px,6.5vw,100px)!important;text-shadow:none!important}
+.cmim-competition-ui.cmim-homepage .hero h1 em{color:var(--arena-accent)!important;background:none!important;-webkit-text-fill-color:var(--arena-accent)}
+.cmim-competition-ui.cmim-homepage .hero-art,.cmim-competition-ui.cmim-homepage .hero-art-refined{animation:none!important;box-shadow:none!important;border-radius:12px!important;background:#17171d!important}
+.cmim-competition-ui.cmim-homepage .portal-section{padding-block:clamp(24px,4vw,52px)}
+.cmim-competition-ui.cmim-homepage .section-head{border-bottom:1px solid var(--arena-border);padding-bottom:12px}
+.cmim-competition-ui.cmim-homepage .feature-strip{background:var(--arena-surface)!important;border-color:var(--arena-border)!important}
+.cmim-competition-ui.admin-page .admin-side-nav a:hover{background:#ffe13412;color:var(--arena-accent)}
+.cmim-competition-ui.admin-page .card-header{border-color:var(--arena-border)}
+.cmim-riot-panel{margin-block:16px;padding:20px;background:var(--arena-surface,#17171d);border:1px solid var(--arena-border,#34343f);border-radius:10px}
+.cmim-riot-panel h2{margin:0 0 12px;font-size:24px}.cmim-riot-panel p{margin:8px 0;color:#b6b6c2}
+.cmim-riot-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.cmim-riot-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:1px;background:#34343f;border:1px solid #34343f;border-radius:8px;overflow:hidden;margin:12px 0}
+.cmim-riot-grid[hidden]{display:none!important}
+.cmim-riot-grid>div{padding:16px;background:#141419;display:grid;gap:6px}.cmim-riot-grid small{color:#b6b6c2}.cmim-riot-grid strong{font-size:22px}
+.cmim-riot-links{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.cmim-riot-links a{color:#ffe134;text-decoration:underline;text-underline-offset:3px}.cmim-riot-links [hidden]{display:none!important}
+@media(max-width:700px){
+ .cmim-competition-ui :where(.cmim-hero,.cv-hero,.cmim-detail-hero,.cmim-league-header){padding:20px 16px;margin-bottom:16px}
+ .cmim-competition-ui :where(.cmim-grid,.cmim-form-row,.cv-grid){grid-template-columns:minmax(0,1fr)}
+ .cmim-competition-ui :where(.cmim-actions,.cmim-detail-actions,.hero-actions){flex-wrap:wrap;gap:8px}
+ .cmim-competition-ui :where(.cmim-button,.cv-button,.admin-main-button,.button){min-height:44px}
+ .cmim-competition-ui.cmim-homepage .hero h1{font-size:clamp(38px,10vw,62px)!important}
+ .cmim-riot-panel{padding:14px}
+}
+@media(prefers-reduced-motion:reduce){.cmim-competition-ui *, .cmim-competition-ui *::before,.cmim-competition-ui *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.cmim-riot-chart{border:1px solid #34343f;border-radius:8px;background:#111116;padding:12px;margin:14px 0}.cmim-riot-chart svg{display:block;width:100%;max-height:240px}.cmim-riot-grid img{border-radius:6px;object-fit:cover}
+
+.riot-tier-rank{display:block;font-size:11px;font-weight:500;color:#b6b6c2;margin-top:4px}.riot-tier-name{min-width:0}.cmim-riot-roster{margin:10px 0;padding:10px;border:1px solid #34343f;border-radius:8px}.cmim-riot-roster li{margin:5px 0;color:#b6b6c2}

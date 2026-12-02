@@ -73,7 +73,7 @@ async function fetchData({throwOnError=false}={}){
   ]);
   const allRankPlayers=rankRows?.[0]?.data?.players;
   if(!Array.isArray(allRankPlayers))throw Error('Não foi possível carregar a lista completa de jogadores do Ranking oficial.');
-  Object.assign(state,{profiles,private:priv,defs,roles,rank:allRankPlayers,ready:true});render();if(selectedRegisteredId&&profiles.some(p=>p.id===selectedRegisteredId))openRegistered(selectedRegisteredId);status(profiles.length+' usuários cadastrados, '+defs.length+' cargos.');
+  Object.assign(state,{profiles,private:priv,defs,roles,rank:allRankPlayers,ready:true});render();if(selectedRegisteredId&&profiles.some(p=>p.id===selectedRegisteredId))openRegistered(selectedRegisteredId);status(profiles.length+' usuários cadastrados, '+defs.length+' cargos.');void riotAction({action:'status'});
  }catch(e){status('Erro ao carregar usuários: '+e.message,true);if(throwOnError)throw e}
 }
 let selectedRegisteredId=null;
@@ -160,34 +160,30 @@ $('manage-user-form')?.addEventListener('invalid',event=>explainInvalid(event,'m
 $('registered-players-search')?.addEventListener('input',displayRegistered);
 ['registered-filter-tier','registered-filter-lane','registered-filter-elo','registered-filter-rank'].forEach(id=>$(id)?.addEventListener('change',displayRegistered));
 $('registered-players-refresh')?.addEventListener('click',fetchData);
-$('registered-riot-sync')?.addEventListener('click', async event => {
- const button = event.currentTarget;
- const feedback = $('registered-riot-sync-status');
- if (!confirm('Consultar a API oficial da Riot e atualizar o elo e o tier atual dos perfis encontrados? O pré-tier será mantido e jogadores sem Solo/Duo não serão alterados.')) return;
- const session = await getSession();
- if (!session?.access_token) { status('Entre com a conta ADM primeiro.',true); return; }
- saving(button,true);
- if (feedback) feedback.textContent='Consultando Riot IDs e elos Solo/Duo...';
- try {
-  const response=await fetch(BASE+'/functions/v1/cmim-riot-tiers',{
-   method:'POST', cache:'no-store',
-   headers:{apikey:KEY,Authorization:'Bearer '+session.access_token,'Content-Type':'application/json'},
-   body:JSON.stringify({apply:true})
-  });
-  const data=await response.json().catch(()=>({}));
-  if(!response.ok)throw Error(data.error||data.message||'Riot/Supabase: HTTP '+response.status);
-  await fetchData({throwOnError:true});
-  const missing=Array.isArray(data.notFound)?data.notFound:[];
-  const unranked=Array.isArray(data.noSolo)?data.noSolo:[];
-  if(feedback) feedback.textContent='Riot: '+(data.rankedSolo||0)+' com Solo/Duo encontrado(s), '+(data.changed||0)+' tier(s) atualizado(s). '
-   +missing.length+' Riot ID(s) não localizados, '+unranked.length+' sem Solo/Duo no BR1.'
-   +(missing.length?' IDs não encontrados: '+missing.join(', ')+'.':'');
-  notice('Sincronização Riot concluída. '+(data.changed||0)+' perfil(is) atualizado(s).');
- }catch(error){
-  if(feedback)feedback.textContent='Sincronização não concluída: '+error.message;
-  notice('Falha na sincronização Riot: '+error.message,true);
- }finally{saving(button,false)}
-});
+async function riotAction(body,button){
+ const feedback=$('registered-riot-sync-status');if(button)saving(button,true);
+ try{
+  const result=await window.CMIMAuth.call('/functions/v1/cmim-riot-sync',{method:'POST',secure:true,body});
+  if(body.action==='status'){
+   const jobs=result.jobs||[],counts={synced:0,pending:0,processing:0,not_found:0,error:0};
+   for(const j of jobs)if(Object.hasOwn(counts,j.status))counts[j.status]++;
+   const review=jobs.filter(j=>j.needs_review).length;const next=jobs.filter(j=>j.due_at).map(j=>Date.parse(j.due_at)).filter(Number.isFinite).sort((a,b)=>a-b)[0];
+   feedback.textContent=jobs.length+' cadastrados · '+counts.synced+' sincronizados · '+counts.pending+' pendentes · '+counts.processing+' em processamento · '+counts.not_found+' contas não localizadas · '+counts.error+' erros · '+review+' para revisão.'+(next?' Próxima consulta prevista: '+new Date(next).toLocaleString('pt-BR')+'.':'');
+   if(result.riotKeyConfigured===false)feedback.textContent+=' Integração aguardando RIOT_API_KEY no Supabase.';
+   const table=$('registered-riot-details');table.replaceChildren();const names=new Map(state.profiles.map(p=>[p.id,p.nick+'#'+p.tag]));
+   for(const j of jobs.filter(j=>j.needs_review||j.status==='error'||j.status==='not_found')){
+    const p=document.createElement('p');p.textContent=(names.get(j.profile_id)||j.profile_id)+' · '+(j.needs_review?'Revisar Tier CMIM · ':'')+j.status+(j.last_error?' · '+j.last_error:'');if(j.needs_review){const b=document.createElement('button');b.type='button';b.className='admin-main-button';b.textContent='Marcar revisão concluída';b.addEventListener('click',async()=>{if(!confirm('Confirmar que o conselho avaliou este jogador? O tier não será modificado por este botão.'))return;b.disabled=true;await riotAction({action:'resolve_review',profile_id:j.profile_id},b);await riotAction({action:'status'});});p.append(' ',b);}table.append(p);
+   }
+   if(!table.childElementCount)table.textContent='Nenhuma pendência identificada.';
+  }else if(body.action==='resolve_review')feedback.textContent='Revisão registrada. Tier CMIM preservado.';
+  else feedback.textContent=(typeof result.queued==='number'?result.queued+' jogadores enviados à fila.':'Jogador enviado à fila.')+' Os dados serão atualizados após consulta real à Riot.';
+ }catch(e){feedback.textContent='Integração não disponível: '+e.message;}
+ finally{if(button)saving(button,false);}
+}
+$('registered-riot-sync')?.addEventListener('click',e=>{if(confirm('Enviar todos os jogadores para a fila oficial da Riot, sem alterar os tiers CMIM?'))void riotAction({action:'enqueue_all'},e.currentTarget);});
+$('registered-riot-check')?.addEventListener('click',e=>void riotAction({action:'status'},e.currentTarget));
+$('registered-riot-single')?.addEventListener('click',e=>{if(!selectedRegisteredId){notice('Selecione um jogador primeiro.',true);return;}void riotAction({action:'enqueue',profile_id:selectedRegisteredId},e.currentTarget);});
+$('registered-riot-reset')?.addEventListener('click',e=>{if(!selectedRegisteredId){notice('Selecione um jogador primeiro.',true);return;}if(confirm('Consultar novamente o Riot ID cadastrado em vez do PUUID salvo? Use apenas após corrigir a conta.'))void riotAction({action:'enqueue',profile_id:selectedRegisteredId,reset:true},e.currentTarget);});
 $('registered-tier-form')?.addEventListener('submit',async event=>{
  event.preventDefault();
  const current=state.profiles.find(p=>p.id===selectedRegisteredId);

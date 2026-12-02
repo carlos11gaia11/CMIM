@@ -158,6 +158,7 @@ try{
  else if(u.pathname.endsWith('/cmim_competition_matches'))data=[fixtureGame];
  else if(u.pathname.endsWith('/cmim_competition_entries'))data=who?fixtureEntries:fixtureEntries.filter(e=>e.status==='approved');
  else if(u.pathname.endsWith('/cmim_entry_reviews'))data=who?[{entry_id:entryId,payment_status:'pending',review_state:'corrections',staff_note:'Atualize a foto'}]:[];
+ else if(u.pathname==='/functions/v1/cmim-riot-sync')data=who?.app_metadata?.cmim_admin?{jobs:[{profile_id:player.id,needs_review:true,status:'synced'}],riotKeyConfigured:true}:{error:'Acesso negado'};
  return route.fulfill({status:200,headers,body:JSON.stringify(data)});});
  const p=await ctx.newPage();p.on('pageerror',e=>errors.push(p.url()+': '+e.message));return{ctx,p}}
  const guestCircuit=await circuitContext(null),gp=guestCircuit.p;
@@ -173,7 +174,7 @@ try{
  const adminCircuit=await circuitContext(admin),ap=adminCircuit.p;await open(ap,'admin-campeonatos.html','authenticated');await ap.locator('[data-review-entry]').waitFor();assert.equal(await ap.locator('[data-entry-status="approved"]').count(),1);assert.equal(await ap.locator('[name="staff_note"]').inputValue(),'Atualize a foto');await adminCircuit.ctx.close();
  const playerCircuit=await circuitContext(player),pp=playerCircuit.p;await open(pp,'meu-time.html#minhas-inscricoes','authenticated');await pp.locator('#my-entries .cv-review-note').first().waitFor();assert.match(await pp.locator('#my-entries').textContent(),/Atualize a foto/);await open(pp,'admin-campeonatos.html','authenticated');await pp.waitForFunction(()=>document.querySelector('#cv-admin-denied').textContent.includes('exclusiva'));assert.equal(await pp.locator('#competition-admin').isVisible(),false);await playerCircuit.ctx.close();
  console.log('PASS circuit pages, official approved teams, matches, admin review and captain feedback');
- const ops=await circuitContext(admin);await open(ops.p,'admin-central.html','authenticated');await ops.p.locator('#central-metrics .pro-metric').first().waitFor();assert.equal(await ops.p.locator('#central-metrics .pro-metric').count(),5);await ops.ctx.close();
+ const ops=await circuitContext(admin);await open(ops.p,'admin-central.html','authenticated');await ops.p.locator('#central-metrics .pro-metric').filter({hasText:'Revisões de tier · Riot'}).waitFor();assert.equal(await ops.p.locator('#central-metrics .pro-metric').count(),6);assert.equal(await ops.p.locator('#central-metrics .pro-metric').filter({hasText:'Revisões de tier · Riot'}).locator('strong').textContent(),'1');await ops.ctx.close();
  const memberView=await circuitContext(player);await open(memberView.p,'admin-central.html','authenticated');await memberView.p.waitForFunction(()=>document.querySelector('#central-status').textContent.includes('exclusiva'));assert.equal(await memberView.p.locator('#central-content').isVisible(),false);
  await open(memberView.p,'notificacoes.html','authenticated');await memberView.p.locator('#central-content').waitFor();assert.match(await memberView.p.locator('#central-feed').textContent(),/CMIM Open Teste/);
  await open(memberView.p,'suporte.html','authenticated');await memberView.p.locator('#support-content').waitFor();assert.equal(await memberView.p.locator('#support-admin').isVisible(),false);
