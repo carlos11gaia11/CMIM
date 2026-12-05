@@ -16,6 +16,67 @@
     @media(max-width:560px){#como-funciona .inhouse-how-steps{grid-template-columns:minmax(0,1fr)}}
     @media(prefers-reduced-motion:reduce){#como-funciona .inhouse-how-step{transition:none}#como-funciona .inhouse-how-step:hover{transform:none}}
   </style>
+<style id="ih-demo-style">
+#ih-demo{--demo-accent:#ffe134;margin:22px 0 24px;padding:clamp(14px,2.2vw,26px);border:1px solid #41413a;border-radius:12px;background:radial-gradient(ellipse at top right,#ffe1340b,transparent 55%),#17171b;color:#f5f5f6;min-width:0}
+#ih-demo *{box-sizing:border-box}
+#ih-demo .ihd-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+#ih-demo .ihd-head h3{font:900 clamp(23px,3vw,32px)/1.1 "Barlow Condensed",Impact,sans-serif;color:#fff;margin:3px 0}
+#ih-demo .ihd-kicker,#ih-demo .ihd-scene-label{font-size:10px;letter-spacing:1.6px;font-weight:800;color:var(--demo-accent)}
+#ih-demo .ihd-head p{font-size:12px;margin:4px 0;color:#bdbdc4}
+#ih-demo button{cursor:pointer;font:700 12px Barlow,sans-serif;border-radius:6px;border:1px solid #49494f;background:#242429;color:#eee;padding:9px 12px}
+#ih-demo button:hover{border-color:var(--demo-accent);color:var(--demo-accent)}
+#ih-demo button:disabled{opacity:.4;cursor:default}
+#ih-demo .ihd-play{background:var(--demo-accent);color:#131313;border-color:var(--demo-accent);min-width:116px}
+#ih-demo .ihd-play:hover{color:#131313;background:#fff08a}
+#ih-demo .ihd-scene{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);align-items:center;gap:clamp(12px,3vw,32px);min-height:255px;padding:18px;border:1px solid #33353b;border-radius:9px;background:#0e1010}
+#ih-demo .ihd-scene[hidden]{display:none!important}
+#ih-demo .ihd-scene h4{font:900 clamp(25px,3vw,42px)/1 "Barlow Condensed",Impact,sans-serif;margin:9px 0;color:#fff}
+#ih-demo .ihd-scene p{margin:0;font-size:14px;line-height:1.6;color:#c6c6cc}
+#ih-demo .ihd-visual{min-width:0}
+#ih-demo .ihd-chat{background:#1b1e1d;border:1px solid #3b403a;border-radius:9px;padding:12px;max-width:470px;margin:auto}
+#ih-demo .ihd-bar{display:flex;align-items:center;gap:7px;justify-content:space-between;font-size:11px;font-weight:800;border-bottom:1px solid #3a3d39;padding-bottom:8px;margin-bottom:9px;color:#f4f4ee}
+#ih-demo .ihd-bar small{font-size:9px;color:var(--demo-accent)}
+#ih-demo .ihd-msg{width:fit-content;max-width:100%;padding:8px 11px;margin:7px 0;background:#2b302c;color:#eee;border-radius:7px;font-size:12px;animation:ihd-in .35s ease both;animation-delay:var(--d,0s)}
+#ih-demo .ihd-msg.mine{margin-left:auto;background:#334329;color:#d9efc7}
+#ih-demo .ihd-tier,#ih-demo .ihd-score{display:flex;align-items:center;justify-content:center;gap:12px}
+#ih-demo .ihd-tile{flex:1;min-width:0;text-align:center;padding:13px 7px;background:#212325;border:1px solid #414149;border-radius:9px}
+#ih-demo .ihd-tile small,#ih-demo .ihd-tile span{display:block;color:#c6c6c9;font-size:10px}
+#ih-demo .ihd-tile strong{display:block;font:900 clamp(26px,4vw,43px)/1.1 "Barlow Condensed",Impact,sans-serif;margin:7px 0;overflow-wrap:anywhere}
+#ih-demo .ihd-tile.accent{border-color:var(--demo-accent);color:var(--demo-accent)}
+#ih-demo .ihd-arrow{font-size:25px;color:var(--demo-accent)}
+#ih-demo .ihd-banner{padding:8px;margin-top:10px;border:1px solid #6b6030;background:#373218;color:var(--demo-accent);border-radius:5px;text-align:center;font-size:10px;font-weight:800;line-height:1.4}
+#ih-demo .ihd-lanes{display:grid;gap:4px}
+#ih-demo .ihd-lanes>div{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 7px;background:#262927;border-radius:4px;font-size:11px;line-height:1.4}
+#ih-demo .ihd-lanes b{color:#dfdfdf;min-width:25px}
+#ih-demo .ihd-lanes em,#ih-demo .ihd-lanes strong{font-style:normal;color:var(--demo-accent)}
+#ih-demo .ihd-lanes .ihd-chosen{border:1px solid var(--demo-accent);background:#35321b}
+#ih-demo .ihd-voice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#ih-demo .ihd-voice>div{padding:6px 8px;background:#262927;border-radius:5px;font-size:11px}
+#ih-demo .ihd-voice b{color:#a7e0ac}
+#ih-demo .ihd-draft{display:grid;grid-template-columns:minmax(0,1fr) minmax(35px,.42fr) minmax(0,1fr);gap:7px;align-items:center}
+#ih-demo .ihd-team{display:grid;gap:5px;min-width:0}
+#ih-demo .ihd-team>b{text-align:center;font-size:13px}
+#ih-demo .ihd-team>div,#ih-demo .ihd-games>div{border:1px solid currentColor;border-radius:5px;padding:6px;text-align:center;font-size:11px;background:#171b1e}
+#ih-demo .blue{color:#88c7ff}
+#ih-demo .red{color:#ff9494}
+#ih-demo .ihd-draft-mid{text-align:center;min-width:0;color:#e3e3e6}
+#ih-demo .ihd-draft-mid strong{display:block;font:900 32px "Barlow Condensed",Impact,sans-serif}
+#ih-demo .ihd-draft-mid small{display:block;font-size:8px;overflow-wrap:anywhere}
+#ih-demo .ihd-games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:9px}
+#ih-demo .ihd-games b{display:block;margin-top:4px}
+#ih-demo .ihd-enter{animation:ihd-in .36s ease both;animation-delay:var(--d,0s)}
+@keyframes ihd-in{from{opacity:0;transform:translateY(7px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+#ih-demo .ihd-bottom{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:12px}
+#ih-demo .ihd-controls,#ih-demo .ihd-steps{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+#ih-demo .ihd-steps button{padding:7px 10px;min-width:31px;color:#bbb}
+#ih-demo .ihd-steps button[aria-current="step"]{background:#3d3618;color:var(--demo-accent);border-color:var(--demo-accent)}
+#ih-demo .ihd-status{font-size:11px;color:#bbb}
+#ih-demo .ihd-progress{height:3px;background:#36363c;border-radius:6px;overflow:hidden;margin-top:12px}
+#ih-demo .ihd-progress span{display:block;height:100%;width:12.5%;background:var(--demo-accent);transition:width .25s}
+#ih-demo.ihd-paused .ihd-scene .ihd-enter,#ih-demo.ihd-paused .ihd-scene .ihd-msg{animation:none}
+@media(max-width:720px){#ih-demo .ihd-scene{grid-template-columns:1fr;gap:15px;min-height:0;padding:12px}#ih-demo .ihd-scene p{font-size:13px}#ih-demo .ihd-bottom{justify-content:flex-start}#ih-demo .ihd-draft{gap:4px}#ih-demo .ihd-team>div{padding:5px 3px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){#ih-demo .ihd-enter,#ih-demo .ihd-msg,#ih-demo .ihd-progress span{animation:none!important;transition:none!important}}
+</style>
 </head><body class="cmim-inhouse-page">
 <header><div class="wrap"><a class="brand" href="./"><img src="./assets/branding/cmim-main.webp?v=20261125-logo" alt="CMIM"> CMIM <span style="color:var(--yellow)">IN-HOUSE</span></a><nav><a href="./">PORTAL</a><a href="./ranking.html">RANKING</a><a href="./relatorios.html">RELATÓRIOS</a><a href="./draft.html?jogar=1" class="play">▶ JOGAR</a></nav></div></header>
 <main class="wrap"><section class="ih-hero"><span class="eyebrow">CMIM / COMPETITIVO DA COMUNIDADE</span><h1>IN-HOUSE<span>.</span></h1><p class="lead">Partidas personalizadas de League of Legends, organizadas por listas de jogadores da comunidade. Jogue, evolua e acompanhe sua posição no ranking oficial.</p><div class="ih-actions"><a href="./fila.html" class="play">JOGAR IN-HOUSE</a><a href="#ranking-geral" class="ih-link">RANKING GERAL</a><a href="#como-funciona" class="ih-link">COMO FUNCIONA</a><a href="#regras" class="ih-link">REGRAS</a><a href="#estatisticas" class="ih-link">ESTATÍSTICAS</a></div></section><nav id="pro-inhouse-tabs" class="pro-tabs" aria-label="Seções da página"><a href="#como-funciona" data-pro-tab="como-funciona">Visão geral</a><a href="#ranking-geral" data-pro-tab="ranking-geral">Ranking</a><a href="#divisoes" data-pro-tab="divisoes">Divisões</a><a href="#regras" data-pro-tab="regras">Regras</a><a href="#torneio" data-pro-tab="torneio">Torneio</a><a href="#estatisticas" data-pro-tab="estatisticas">Estatísticas existentes</a></nav><section id="ranking-geral" class="panel ih-section"><span class="eyebrow">TEMPORADAS · CLASSIFICAÇÃO OFICIAL</span><h2>RANKING <span>GERAL.</span></h2><p class="lead">Classificação da temporada, calculada com a mesma pontuação e os mesmos resultados do ranking oficial.</p><div class="filters"><label>TEMPORADA<select id="ih-rank-season"><option>Carregando...</option></select></label><label>BUSCAR JOGADOR<input id="ih-rank-search" type="search" placeholder="Nick do jogador"></label><button id="ih-rank-refresh" class="primary">ATUALIZAR</button></div><div id="ih-podium" class="pro-podium" aria-label="Três primeiros da temporada"></div><p id="ih-rank-status" role="status">Consultando ranking...</p><div class="table-scroll"><table><thead><tr><th>POS.</th><th>JOGADOR</th><th>PONTOS</th><th>JOGOS</th><th>V</th><th>D</th><th>WIN RATE</th><th>MVP</th></tr></thead><tbody id="ih-rank-rows"></tbody></table></div><div id="ih-rank-pages" class="ih-actions"></div><a class="ih-link" href="./ranking.html">Ranking detalhado, histórico e gestão →</a><details><summary>Como os pontos são calculados?</summary><div id="ih-rank-weights"></div><a href="./pontuacao.html">Consultar pontuação oficial →</a></details></section><section class="inhouse-how section ih-section" id="como-funciona" aria-labelledby="inhouse-how-title">
@@ -27,6 +88,12 @@
         </div>
         <a href="./fila.html" class="button primary inhouse-how-start">▶ COMEÇAR A JOGAR <span aria-hidden="true">↗</span></a>
       </div>
+<div id="ih-demo" class="ihd-paused" aria-labelledby="ih-demo-title">
+  <div class="ihd-head"><div><span class="ihd-kicker">GUIA ANIMADO · SIMULAÇÃO INTERATIVA</span><h3 id="ih-demo-title">DA LISTA AO RANKING.</h3><p>Veja uma série do In-House acontecer na prática. Dados fictícios para demonstração.</p></div><button type="button" class="ihd-play" data-ihd-play>▶ Assistir</button></div>
+  <div class="ihd-stage"><div class="ihd-scene" data-ihd-scene="0"><div><span class="ihd-scene-label">01 · COMUNIDADE</span><h4>Entre na comunidade</h4><p>Entre no WhatsApp, faça seu cadastro e envie seu OP.GG para um ADM.</p></div><div class="ihd-visual"><div class="ihd-chat"><div class="ihd-bar"><b>◉</b> CMIM · WhatsApp <small>GRUPO OFICIAL</small></div><div class="ihd-msg" style="--d:.15s">Olá, quero participar do In-House!</div><div class="ihd-msg mine" style="--d:.6s">OP.GG / Meu perfil ✓</div><div class="ihd-msg" style="--d:1.05s">ADM: Recebido! Vamos avaliar seu elo.</div></div></div></div><div class="ihd-scene" data-ihd-scene="1" hidden><div><span class="ihd-scene-label">02 · AVALIAÇÃO</span><h4>Receba seu Tier</h4><p>O elo define o Tier inicial. A cada 15 dias, o Conselho avalia sua gameplay e pode manter, subir ou descer seu Tier.</p></div><div class="ihd-visual"><div class="ihd-tier"><div class="ihd-tile ihd-enter" style="--d:.1s"><small>ELO ATUAL</small><strong>DIAMANTE</strong><span>Exemplo</span></div><span class="ihd-arrow">→</span><div class="ihd-tile accent ihd-enter" style="--d:.6s"><small>TIER PROVISÓRIO</small><strong>A</strong><span>Conselho de Tier</span></div></div><div class="ihd-banner ihd-enter" style="--d:1.2s">A CADA 15 DIAS · ↑ PODE SUBIR · = MANTER · ↓ DESCER</div></div></div><div class="ihd-scene" data-ihd-scene="2" hidden><div><span class="ihd-scene-label">03 · LISTA DO DIA</span><h4>Entre na lista</h4><p>Copie a lista do horário desejado, coloque seu nick e Tier na sua lane e envie novamente no grupo.</p></div><div class="ihd-visual"><div class="ihd-chat"><div class="ihd-bar">LISTA IN-HOUSE <small>20H · EXEMPLO</small></div><div class="ihd-lanes"><div><b>TOP</b><span>Vaga</span></div><div><b>JG</b><span>Vaga</span></div><div><b>MID</b><span><em class="ihd-enter" style="--d:.6s">SeuNick · Tier A ✓</em></span></div><div><b>ADC</b><span>Vaga</span></div><div><b>SUP</b><span>Vaga</span></div></div><div class="ihd-banner ihd-enter" style="--d:1.2s">LISTA COPIADA → NICK ADICIONADO → ENVIADA ✓</div></div></div></div><div class="ihd-scene" data-ihd-scene="3" hidden><div><span class="ihd-scene-label">04 · CHECK-IN</span><h4>Compareça ao Discord</h4><p>No horário marcado, os dez jogadores entram no Discord para organizar a partida.</p></div><div class="ihd-visual"><div class="ihd-chat"><div class="ihd-bar">◉ DISCORD <small>IN-HOUSE · 20H</small></div><div class="ihd-voice"><div class="ihd-enter" style="--d:0s"><b>✓</b> Player 01</div><div class="ihd-enter" style="--d:0.13s"><b>✓</b> Player 02</div><div class="ihd-enter" style="--d:0.26s"><b>✓</b> Player 03</div><div class="ihd-enter" style="--d:0.39s"><b>✓</b> Player 04</div><div class="ihd-enter" style="--d:0.52s"><b>✓</b> Player 05</div><div class="ihd-enter" style="--d:0.65s"><b>✓</b> Player 06</div><div class="ihd-enter" style="--d:0.78s"><b>✓</b> Player 07</div><div class="ihd-enter" style="--d:0.91s"><b>✓</b> Player 08</div><div class="ihd-enter" style="--d:1.04s"><b>✓</b> Player 09</div><div class="ihd-enter" style="--d:1.17s"><b>✓</b> Player 10</div></div><div class="ihd-banner ihd-enter" style="--d:1.5s">10/10 JOGADORES PRESENTES</div></div></div></div><div class="ihd-scene" data-ihd-scene="4" hidden><div><span class="ihd-scene-label">05 · BALANCEAMENTO</span><h4>Defina os capitães</h4><p>A lane com os dois elos mais próximos define os capitães. Os elos abaixo são apenas exemplos.</p></div><div class="ihd-visual"><div class="ihd-chat"><div class="ihd-bar">COMPARANDO ELOS <small>EXEMPLO</small></div><div class="ihd-lanes"><div><b>TOP</b><span>Mestre</span><span>Esmeralda</span></div><div><b>JG</b><span>Diamante I</span><span>Diamante IV</span></div><div class="ihd-chosen ihd-enter" style="--d:.6s"><b>MID</b><span>Diamante II</span><span>Diamante II</span><strong>✓</strong></div><div><b>ADC</b><span>Esmeralda I</span><span>Diamante III</span></div><div><b>SUP</b><span>Diamante III</span><span>Platina I</span></div></div><div class="ihd-banner ihd-enter" style="--d:1.1s">MID · CAPITÃO A + CAPITÃO B</div></div></div></div><div class="ihd-scene" data-ihd-scene="5" hidden><div><span class="ihd-scene-label">06 · DRAFT ALTERNADO</span><h4>Faça o draft dos times</h4><p>Como na pelada de rua: um capitão escolhe, depois o outro, até formar dois times de cinco.</p></div><div class="ihd-visual"><div class="ihd-draft"><div class="ihd-team blue"><b>TIME A</b><div>Capitão A · MID</div><div class="ihd-enter" style="--d:0.2s">TOP · P01</div><div class="ihd-enter" style="--d:0.95s">JG · P03</div><div class="ihd-enter" style="--d:1.7s">ADC · P05</div><div class="ihd-enter" style="--d:2.45s">SUP · P07</div></div><div class="ihd-draft-mid"><strong>VS</strong><small>1 → 2 → 3 → 4</small><small>ESCOLHAS ALTERNADAS</small></div><div class="ihd-team red"><b>TIME B</b><div>Capitão B · MID</div><div class="ihd-enter" style="--d:0.575s">TOP · P02</div><div class="ihd-enter" style="--d:1.325s">JG · P04</div><div class="ihd-enter" style="--d:2.075s">ADC · P06</div><div class="ihd-enter" style="--d:2.825s">SUP · P08</div></div></div></div></div><div class="ihd-scene" data-ihd-scene="6" hidden><div><span class="ihd-scene-label">07 · MELHOR DE TRÊS</span><h4>Dispute a série MD3</h4><p>São até três partidas. A primeira equipe a vencer dois jogos ganha a série.</p></div><div class="ihd-visual"><div class="ihd-score"><div class="ihd-tile blue"><small>TIME A</small><strong>2</strong></div><span>VS</span><div class="ihd-tile red"><small>TIME B</small><strong>1</strong></div></div><div class="ihd-games"><div class="blue ihd-enter" style="--d:.2s">JOGO 1 <b>TIME A ✓</b></div><div class="red ihd-enter" style="--d:.9s">JOGO 2 <b>TIME B ✓</b></div><div class="blue ihd-enter" style="--d:1.6s">JOGO 3 <b>TIME A ✓</b></div></div><div class="ihd-banner ihd-enter" style="--d:2.2s">TIME A VENCE A SÉRIE · 2–1</div></div></div><div class="ihd-scene" data-ihd-scene="7" hidden><div><span class="ihd-scene-label">08 · RANKING GERAL</span><h4>Conquiste seu ranking</h4><p>Depois do registro e da aprovação dos resultados, os pontos entram no Ranking Geral do CMIM.</p></div><div class="ihd-visual"><div class="ihd-chat"><div class="ihd-bar">★ RANKING GERAL <small>SIMULAÇÃO</small></div><div class="ihd-lanes"><div><b>01</b><span>Player A</span><strong>—</strong></div><div class="ihd-chosen ihd-enter" style="--d:.55s"><b>02</b><span>SeuNick</span><strong>↑ PONTOS</strong></div><div><b>03</b><span>Player B</span><strong>—</strong></div></div><div class="ihd-banner ihd-enter" style="--d:1.3s">RESULTADO APROVADO ✓ · RANKING ATUALIZADO</div></div></div></div></div>
+  <div class="ihd-progress" aria-hidden="true"><span></span></div>
+  <div class="ihd-bottom"><div class="ihd-steps" aria-label="Etapas da demonstração"><button type="button" data-ihd-go="0" aria-label="Etapa 1: Entre na comunidade" aria-current="step">01</button><button type="button" data-ihd-go="1" aria-label="Etapa 2: Receba seu Tier">02</button><button type="button" data-ihd-go="2" aria-label="Etapa 3: Entre na lista">03</button><button type="button" data-ihd-go="3" aria-label="Etapa 4: Compareça ao Discord">04</button><button type="button" data-ihd-go="4" aria-label="Etapa 5: Defina os capitães">05</button><button type="button" data-ihd-go="5" aria-label="Etapa 6: Faça o draft dos times">06</button><button type="button" data-ihd-go="6" aria-label="Etapa 7: Dispute a série MD3">07</button><button type="button" data-ihd-go="7" aria-label="Etapa 8: Conquiste seu ranking">08</button></div><span class="ihd-status" aria-live="polite">Etapa 1 de 8</span><div class="ihd-controls"><button type="button" data-ihd-prev disabled>← Anterior</button><button type="button" data-ihd-next>Próxima →</button><button type="button" data-ihd-reset aria-label="Reiniciar demonstração">↻</button></div></div>
+</div>
       <div class="inhouse-how-steps" aria-label="Oito etapas para participar do In-House">
         <article class="inhouse-how-step">
           <div class="inhouse-how-step-top"><span class="inhouse-how-number">01</span><span class="inhouse-how-icon" aria-hidden="true">♧</span></div>
@@ -227,4 +294,25 @@ async function load(){
 }
 $('season').addEventListener('change',render);$('search').addEventListener('input',render);$('refresh').addEventListener('click',load);load();
 })();
-</script></body></html>
+</script><script id="ih-demo-script">
+(function(){
+  'use strict';
+  const root=document.getElementById('ih-demo');if(!root)return;
+  const scenes=[...root.querySelectorAll('[data-ihd-scene]')],steps=[...root.querySelectorAll('[data-ihd-go]')],play=root.querySelector('[data-ihd-play]'),prev=root.querySelector('[data-ihd-prev]'),next=root.querySelector('[data-ihd-next]'),reset=root.querySelector('[data-ihd-reset]'),status=root.querySelector('.ihd-status'),bar=root.querySelector('.ihd-progress span');
+  let current=0,playing=false,timer=null,finished=false;
+  const durations=[6000,7000,7000,6000,6500,8000,6500,6000];
+  function stop(){clearTimeout(timer);timer=null;playing=false;root.classList.add('ihd-paused');play.textContent=finished?'↻ Reassistir':'▶ Assistir';play.setAttribute('aria-pressed','false')}
+  function schedule(){clearTimeout(timer);if(!playing)return;timer=setTimeout(()=>{if(current===scenes.length-1){finished=true;stop();return}show(current+1)},durations[current])}
+  function show(index){current=Math.max(0,Math.min(scenes.length-1,index));scenes.forEach((scene,i)=>{scene.hidden=i!==current});steps.forEach((step,i)=>{if(i===current)step.setAttribute('aria-current','step');else step.removeAttribute('aria-current')});prev.disabled=current===0;next.disabled=current===scenes.length-1;status.textContent='Etapa '+(current+1)+' de '+scenes.length;bar.style.width=((current+1)/scenes.length*100)+'%';schedule()}
+  function start(){if(finished){finished=false;show(0)}playing=true;root.classList.remove('ihd-paused');play.textContent='Ⅱ Pausar';play.setAttribute('aria-pressed','true');schedule()}
+  play.addEventListener('click',()=>playing?stop():start());
+  steps.forEach((button,i)=>button.addEventListener('click',()=>{finished=false;show(i)}));
+  prev.addEventListener('click',()=>{finished=false;show(current-1)});
+  next.addEventListener('click',()=>{finished=false;show(current+1)});
+  reset.addEventListener('click',()=>{finished=false;stop();show(0)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
+  window.addEventListener('hashchange',()=>{if(location.hash&&location.hash!=='#como-funciona'&&playing)stop()});
+  play.setAttribute('aria-pressed','false');show(0);
+})();
+</script>
+</body></html>
