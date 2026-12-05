@@ -109,7 +109,20 @@
     @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
   </style>
   <link rel="stylesheet" href="./portal-extra.css">
-<link rel="stylesheet" href="./cmim-auth.css"><script defer src="./cmim-auth.js?v=20261126-creators"></script><link rel="stylesheet" href="./cmim-modern.css"><script defer src="./cmim-modern.js"></script><link rel="stylesheet" href="./cmim-unified.css?v=20261125-final"><link rel="icon" href="./assets/branding/cmim-main.webp?v=20261125-logo" type="image/webp"><script>(function(){const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search);if(h.get('type')==='recovery'||q.get('type')==='recovery'){const u=new URL('./conta.html',location.href);u.search=location.search;u.hash=location.hash;location.replace(u.href)}})();</script><link rel="stylesheet" href="./circuito-v2.css?v=20261125-circuit-v3"><script defer src="./circuito-publico.js?v=20261125-pro3b"></script><link rel="stylesheet" href="./cmim-pro.css?v=20261125-pro3d"><script defer src="./cmim-pro.js?v=20261125-pro3d"></script><link rel="manifest" href="./cmim.webmanifest"><meta name="theme-color" content="#101013"><link rel="stylesheet" href="./cmim-competition.css?v=20261202"></head>
+<link rel="stylesheet" href="./cmim-auth.css"><script defer src="./cmim-auth.js?v=20261126-creators"></script><link rel="stylesheet" href="./cmim-modern.css"><script defer src="./cmim-modern.js"></script><link rel="stylesheet" href="./cmim-unified.css?v=20261125-final"><link rel="icon" href="./assets/branding/cmim-main.webp?v=20261125-logo" type="image/webp"><script>(function(){const h=new URLSearchParams(location.hash.slice(1)),q=new URLSearchParams(location.search);if(h.get('type')==='recovery'||q.get('type')==='recovery'){const u=new URL('./conta.html',location.href);u.search=location.search;u.hash=location.hash;location.replace(u.href)}})();</script><link rel="stylesheet" href="./circuito-v2.css?v=20261125-circuit-v3"><script defer src="./circuito-publico.js?v=20261125-pro3b"></script><link rel="stylesheet" href="./cmim-pro.css?v=20261125-pro3d"><script defer src="./cmim-pro.js?v=20261125-pro3d"></script><link rel="manifest" href="./cmim.webmanifest"><meta name="theme-color" content="#101013"><link rel="stylesheet" href="./cmim-competition.css?v=20261202">  <style id="cmim-inhouse-guide-update">
+    #como-funciona .inhouse-how-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    #como-funciona .inhouse-how-step{min-width:0;display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease}
+    #como-funciona .inhouse-how-step:hover{transform:translateY(-3px);border-color:var(--yellow,#ffe03b)}
+    #como-funciona .inhouse-how-step p a{color:var(--yellow,#ffe03b);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    #como-funciona .inhouse-how-chip{margin-top:auto;align-self:flex-start;white-space:normal}
+    #como-funciona .inhouse-how-motto{margin:22px 0 14px;color:var(--muted,#b1b9ae);font-size:15px}
+    #como-funciona .inhouse-how-motto strong{color:var(--yellow,#ffe03b)}
+    #como-funciona .inhouse-how-footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    @media(max-width:1000px){#como-funciona .inhouse-how-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){#como-funciona .inhouse-how-steps{grid-template-columns:minmax(0,1fr)}}
+    @media(prefers-reduced-motion:reduce){#como-funciona .inhouse-how-step{transition:none}#como-funciona .inhouse-how-step:hover{transform:none}}
+  </style>
+</head>
 <body data-cv-page="home" data-no-auth-badge="1" class="cmim-competition-ui cmim-homepage">
   <header class="site-header">
     <div class="wrap topbar">
@@ -388,46 +401,58 @@
         <div>
           <div class="mini inhouse-how-kicker"><span aria-hidden="true">●</span> PRIMEIRA VEZ NO CMIM? · GUIA DO IN-HOUSE</div>
           <h2 id="inhouse-how-title">COMO FUNCIONA <span class="yellow">O IN-HOUSE?</span></h2>
-          <p>Da lista de jogadores à classificação oficial: todo mundo participa do draft, joga a série e constrói a história da temporada. Veja o caminho de uma partida dentro do CMIM.</p>
+          <p>Conheça o sistema competitivo do CMIM. Entre na comunidade, receba seu Tier, participe das listas, dispute séries e conquiste seu espaço no ranking geral.</p>
         </div>
         <a href="./fila.html" class="button primary inhouse-how-start">▶ COMEÇAR A JOGAR <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="inhouse-how-steps" aria-label="Seis etapas para participar do In-House">
+      <div class="inhouse-how-steps" aria-label="Oito etapas para participar do In-House">
         <article class="inhouse-how-step">
-          <div class="inhouse-how-step-top"><span class="inhouse-how-number">01</span><span class="inhouse-how-icon" aria-hidden="true">◈</span></div>
-          <h3>REÚNA A LISTA</h3>
-          <p>Com a lista combinada no WhatsApp, cada jogador clica em <strong>Jogar</strong>, escolhe a lane e confirma presença na fila. Para uma sala montada manualmente, use <strong>Entrar em sala pronta</strong>.</p>
-          <span class="inhouse-how-chip">10 JOGADORES · 5 POR TIME</span>
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">01</span><span class="inhouse-how-icon" aria-hidden="true">♧</span></div>
+          <h3>ENTRE NA COMUNIDADE</h3>
+          <p>Entre no <a href="https://chat.whatsapp.com/BpxO0ByWcTNH1ktkL1EvzM" target="_blank" rel="noopener noreferrer">grupo oficial do WhatsApp</a>, <a href="./conta.html">faça seu cadastro no site</a> e envie seu <strong>OP.GG para um ADM</strong>.</p>
+          <span class="inhouse-how-chip">CADASTRO · COMUNIDADE</span>
         </article>
         <article class="inhouse-how-step">
-          <div class="inhouse-how-step-top"><span class="inhouse-how-number">02</span><span class="inhouse-how-icon" aria-hidden="true">⇄</span></div>
-          <h3>FAÇA O DRAFT DOS TIMES</h3>
-          <p>Preencha os nicks por lane, escolha o formato de montagem dos times (como <strong>Snake, Alternado ou Aleatório</strong>) e selecione os jogadores até completar os dois elencos.</p>
-          <span class="inhouse-how-chip">CAPITÃES · DRAFT DE JOGADORES</span>
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">02</span><span class="inhouse-how-icon" aria-hidden="true">◆</span></div>
+          <h3>RECEBA SEU TIER</h3>
+          <p>O Conselho de Tier analisa seu elo e define seu <strong>Tier provisório</strong>. A cada <strong>15 dias</strong>, o conselho avalia sua gameplay e pode promover, manter ou rebaixar seu Tier.</p>
+          <span class="inhouse-how-chip">ELO · AVALIAÇÃO · TIER</span>
         </article>
         <article class="inhouse-how-step">
-          <div class="inhouse-how-step-top"><span class="inhouse-how-number">03</span><span class="inhouse-how-icon" aria-hidden="true">◷</span></div>
-          <h3>DEFINA A SÉRIE</h3>
-          <p>Escolha <strong>MD1, MD3 ou MD5</strong> e as regras de campeões: <strong>Normal, Fearless ou Ironman</strong>. Antes de avançar, decidam os lados: <b class="inhouse-blue">Time A = Blue Side</b> e <b class="inhouse-red">Time B = Red Side</b>.</p>
-          <span class="inhouse-how-chip">FORMATO · LADOS CONFIRMADOS</span>
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">03</span><span class="inhouse-how-icon" aria-hidden="true">☷</span></div>
+          <h3>PARTICIPE DAS LISTAS</h3>
+          <p>Entre no grupo exclusivo de listas (solicite o acesso a um ADM). Cada lista tem horário predefinido: <strong>copie a lista, coloque seu nome e Tier na lane desejada e envie novamente no grupo</strong>.</p>
+          <span class="inhouse-how-chip">LISTAS · LANES · HORÁRIOS</span>
         </article>
         <article class="inhouse-how-step">
-          <div class="inhouse-how-step-top"><span class="inhouse-how-number">04</span><span class="inhouse-how-icon" aria-hidden="true">♜</span></div>
-          <h3>ESCOLHA OS CAMPEÕES</h3>
-          <p>O site abre a Seleção de Campeões e disponibiliza os <strong>links de Blue Side, Red Side e espectador</strong>. Cada capitão controla os picks e bans do seu lado.</p>
-          <span class="inhouse-how-chip">PICKS · BANS · CAPITÃES</span>
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">04</span><span class="inhouse-how-icon" aria-hidden="true">◷</span></div>
+          <h3>COMPAREÇA AO DISCORD</h3>
+          <p>No horário definido pela lista, esteja presente no <a href="https://discord.gg/BPFBNENgQ" target="_blank" rel="noopener noreferrer">Discord oficial do CMIM</a>, pronto para jogar.</p>
+          <span class="inhouse-how-chip">PONTUALIDADE · DISCORD</span>
         </article>
         <article class="inhouse-how-step">
-          <div class="inhouse-how-step-top"><span class="inhouse-how-number">05</span><span class="inhouse-how-icon" aria-hidden="true">✓</span></div>
-          <h3>CONFIRME O RESULTADO</h3>
-          <p>Após cada jogo, <strong>os dois capitães informam o vencedor</strong>. O sistema só avança quando ambos registram o mesmo resultado. Se houver divergência, a próxima partida não é liberada automaticamente.</p>
-          <span class="inhouse-how-chip">DUPLA CONFIRMAÇÃO</span>
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">05</span><span class="inhouse-how-icon" aria-hidden="true">⚔</span></div>
+          <h3>DEFINIÇÃO DOS CAPITÃES</h3>
+          <p>Os dois jogadores da <strong>lane com elos mais equilibrados entre si</strong> serão os capitães responsáveis por montar as equipes.</p>
+          <span class="inhouse-how-chip">CAPITÃES · EQUILÍBRIO</span>
         </article>
         <article class="inhouse-how-step">
-          <div class="inhouse-how-step-top"><span class="inhouse-how-number">06</span><span class="inhouse-how-icon" aria-hidden="true">★</span></div>
-          <h3>APROVAÇÃO E PONTUAÇÃO</h3>
-          <p>Ao terminar a série, o <strong>ADM confere e aprova as partidas</strong>. Só depois disso os resultados entram no <strong>Ranking CMIM</strong> e nas estatísticas de campeões da temporada.</p>
-          <span class="inhouse-how-chip">ADM · RANKING · ESTATÍSTICAS</span>
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">06</span><span class="inhouse-how-icon" aria-hidden="true">⇄</span></div>
+          <h3>DRAFT DOS JOGADORES</h3>
+          <p>Igual à tradicional pelada de rua: os capitães escolhem os jogadores <strong>alternadamente, um de cada vez</strong>, até completar as duas equipes.</p>
+          <span class="inhouse-how-chip">DRAFT · ESCOLHAS ALTERNADAS</span>
+        </article>
+        <article class="inhouse-how-step">
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">07</span><span class="inhouse-how-icon" aria-hidden="true">♜</span></div>
+          <h3>DISPUTE A SÉRIE</h3>
+          <p>Com os times definidos, começa a disputa! As séries do In-House são disputadas em <strong>MD3 (melhor de três partidas)</strong>.</p>
+          <span class="inhouse-how-chip">5V5 · MD3 · COMPETITIVIDADE</span>
+        </article>
+        <article class="inhouse-how-step">
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">08</span><span class="inhouse-how-icon" aria-hidden="true">★</span></div>
+          <h3>CONQUISTE SEU RANKING</h3>
+          <p>Após o encerramento da série, os resultados são registrados e, após a aprovação, os pontos são contabilizados no <a href="./ranking.html">Ranking Geral do CMIM</a>.</p>
+          <span class="inhouse-how-chip">PONTUAÇÃO · RANKING GERAL</span>
         </article>
       </div>
       <div class="inhouse-how-note">
@@ -438,7 +463,10 @@
         </div>
         <a href="./ranking.html" class="inhouse-how-note-link">VER RANKING <span aria-hidden="true">→</span></a>
       </div>
+      <p class="inhouse-how-motto">Seu elo define onde você começa. <strong>Sua gameplay define até onde você chega.</strong></p>
       <div class="inhouse-how-footer">
+        <a class="button" href="https://chat.whatsapp.com/BpxO0ByWcTNH1ktkL1EvzM" target="_blank" rel="noopener noreferrer">ENTRAR NA COMUNIDADE ↗</a>
+        <a class="button" href="https://discord.gg/BPFBNENgQ" target="_blank" rel="noopener noreferrer">ACESSAR O DISCORD ↗</a>
         <a class="button primary" href="./fila.html">▶ JOGAR IN-HOUSE</a>
         <a class="button" href="./inhouse.html">▥ VER ESTATÍSTICAS</a>
         <a class="inhouse-how-rules" href="./regulamento.html">LER REGULAMENTO COMPLETO <span aria-hidden="true">→</span></a>
