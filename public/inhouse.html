@@ -3,53 +3,78 @@
 :root{color-scheme:dark;--bg:#0b140e;--panel:#1a261d;--stroke:#51664f;--yellow:#ffe275;--white:#f7fbef}*{box-sizing:border-box}body{margin:0;color:var(--white);background:radial-gradient(ellipse at 90% 0,#d4ad2020,transparent 35%),var(--bg);font:14px/1.7 Barlow,Arial,sans-serif}a{color:inherit;text-decoration:none}a:hover{color:var(--yellow)}button,input,select{font:inherit}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}.wrap{width:min(1160px,calc(100% - 36px));margin:auto}header{padding:17px 0;background:#131d15;border-bottom:1px solid var(--stroke)}header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.brand{display:flex;gap:11px;align-items:center;font:900 28px Barlow Condensed,Impact,sans-serif}.brand img{height:45px;width:45px;object-fit:cover;border-radius:7px}nav{display:flex;gap:18px;align-items:center;font-weight:900;font-size:11px;flex-wrap:wrap}.play,button.primary{background:var(--yellow);color:#101b11!important;border:1px solid var(--yellow);padding:10px 19px;border-radius:6px;font-weight:900;cursor:pointer}main{padding:55px 0 70px}.eyebrow{color:var(--yellow);font-size:11px;letter-spacing:1.6px;font-weight:900}h1,h2,h3{font-family:Barlow Condensed,Impact,sans-serif;line-height:1.05}h1{font-size:clamp(50px,7vw,90px);margin:8px 0 15px}h1 span,h2 span{color:var(--yellow)}p.lead{color:#d2ddcc;font-size:15px;max-width:850px}h2{font-size:clamp(32px,4vw,49px);margin:7px 0 10px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0}.stat,.panel{background:var(--panel);border:1px solid var(--stroke);border-radius:10px;padding:22px;min-width:0}.stat{border-top:3px solid var(--yellow)}.stat strong{font:900 48px Barlow Condensed,Impact,sans-serif;color:var(--yellow);display:block}.stat small{color:#d4e2d0;font-weight:800}.panel p{color:#c9d9c5}.filters{display:grid;grid-template-columns:1fr 1fr auto;gap:13px;align-items:end}.filters label{font-weight:900;font-size:10px;color:#dfe9d9;display:grid;gap:6px}.filters input,.filters select{background:#101e14!important;color:#f4fbf1!important;border:1px solid #7a9179;padding:11px 13px;width:100%;border-radius:6px;min-height:43px}.filters option{background:#112016;color:#f3faef}.filters button{min-height:43px}.notice{border:1px solid #686f46;border-radius:7px;background:#292d1c;color:#eae2b2;font-size:12px;padding:12px 14px;margin:20px 0}.table-scroll{max-width:100%;overflow-x:auto;border-radius:9px;border:1px solid #425742}table{width:100%;border-collapse:collapse;min-width:740px}th{text-align:left;background:#28392c;color:#f9f6e7;font-size:10px;letter-spacing:1px;padding:13px}td{padding:13px;border-top:1px solid #405340;font-size:12px;vertical-align:middle}tbody tr:nth-child(even){background:#202e22}td strong{color:#fff2b9}.rate{font-size:15px;font-weight:900;color:var(--yellow)}.sub{font-size:10px;color:#c1d0bc}.tag{display:inline-block;border:1px solid #687956;border-radius:5px;padding:3px 7px;background:#283729;color:#e7f1dc;margin:3px;font-size:10px}.empty{text-align:center;padding:32px;color:#c9d9c5}.note{font-size:11px;line-height:1.8;color:#b9cbb6;margin-top:18px}.bottom{margin:26px 0;padding:24px;border:1px solid #a88d43;border-radius:9px;background:linear-gradient(110deg,#322e1c,#1a291c);display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.bottom h2{font-size:32px;margin:0}.bottom p{margin:0;color:#d6e2ce}footer{padding:24px 0;border-top:1px solid #455745;color:#b8c8b6;font-size:11px}
 @media(max-width:840px){.stats{grid-template-columns:repeat(2,1fr)}.filters{grid-template-columns:1fr 1fr}.filters button{grid-column:1/-1}}@media(max-width:510px){main{padding:35px 0}.stats{gap:8px}.stat,.panel{padding:15px}.stat strong{font-size:37px}.filters{grid-template-columns:1fr}.filters button{grid-column:auto}}
 .champion-cell{display:flex;align-items:center;gap:11px;min-width:165px}.champion-cell img{width:46px;height:46px;object-fit:cover;border:1px solid #738054;border-radius:8px;background:#263322;flex-shrink:0}.champion-cell strong{font-size:13px;color:#fff2b1;overflow-wrap:anywhere}</style><link rel="stylesheet" href="./cmim-auth.css"><script defer src="./cmim-auth.js?v=20261125-pro3b"></script><style>html.cmim-auth-pending body{visibility:visible!important}</style>
-<link rel="stylesheet" href="./cmim-modern.css"><script defer src="./cmim-modern.js"></script><link rel="icon" href="./assets/branding/cmim-main.webp?v=20261125-logo" type="image/webp"><link rel="stylesheet" href="./portal-extra.css"><link rel="stylesheet" href="./cmim-areas.css?v=20261125-areas"><script defer src="./cmim-ranking-core.js?v=20261125-areas"></script><script defer src="./inhouse-ranking.js?v=20261125-pro3d"></script><link rel="stylesheet" href="./cmim-pro.css?v=20261125-pro3d"><script defer src="./cmim-pro.js?v=20261125-pro3d"></script></head><body class="cmim-inhouse-page">
+<link rel="stylesheet" href="./cmim-modern.css"><script defer src="./cmim-modern.js"></script><link rel="icon" href="./assets/branding/cmim-main.webp?v=20261125-logo" type="image/webp"><link rel="stylesheet" href="./portal-extra.css"><link rel="stylesheet" href="./cmim-areas.css?v=20261125-areas"><script defer src="./cmim-ranking-core.js?v=20261125-areas"></script><script defer src="./inhouse-ranking.js?v=20261125-pro3d"></script><link rel="stylesheet" href="./cmim-pro.css?v=20261125-pro3d"><script defer src="./cmim-pro.js?v=20261125-pro3d"></script>  <style id="cmim-inhouse-guide-update">
+    #como-funciona .inhouse-how-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+    #como-funciona .inhouse-how-step{min-width:0;display:flex;flex-direction:column;transition:transform .18s ease,border-color .18s ease}
+    #como-funciona .inhouse-how-step:hover{transform:translateY(-3px);border-color:var(--yellow,#ffe03b)}
+    #como-funciona .inhouse-how-step p a{color:var(--yellow,#ffe03b);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    #como-funciona .inhouse-how-chip{margin-top:auto;align-self:flex-start;white-space:normal}
+    #como-funciona .inhouse-how-motto{margin:22px 0 14px;color:var(--muted,#b1b9ae);font-size:15px}
+    #como-funciona .inhouse-how-motto strong{color:var(--yellow,#ffe03b)}
+    #como-funciona .inhouse-how-footer{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    @media(max-width:1000px){#como-funciona .inhouse-how-steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){#como-funciona .inhouse-how-steps{grid-template-columns:minmax(0,1fr)}}
+    @media(prefers-reduced-motion:reduce){#como-funciona .inhouse-how-step{transition:none}#como-funciona .inhouse-how-step:hover{transform:none}}
+  </style>
+</head><body class="cmim-inhouse-page">
 <header><div class="wrap"><a class="brand" href="./"><img src="./assets/branding/cmim-main.webp?v=20261125-logo" alt="CMIM"> CMIM <span style="color:var(--yellow)">IN-HOUSE</span></a><nav><a href="./">PORTAL</a><a href="./ranking.html">RANKING</a><a href="./relatorios.html">RELATÓRIOS</a><a href="./draft.html?jogar=1" class="play">▶ JOGAR</a></nav></div></header>
 <main class="wrap"><section class="ih-hero"><span class="eyebrow">CMIM / COMPETITIVO DA COMUNIDADE</span><h1>IN-HOUSE<span>.</span></h1><p class="lead">Partidas personalizadas de League of Legends, organizadas por listas de jogadores da comunidade. Jogue, evolua e acompanhe sua posição no ranking oficial.</p><div class="ih-actions"><a href="./fila.html" class="play">JOGAR IN-HOUSE</a><a href="#ranking-geral" class="ih-link">RANKING GERAL</a><a href="#como-funciona" class="ih-link">COMO FUNCIONA</a><a href="#regras" class="ih-link">REGRAS</a><a href="#estatisticas" class="ih-link">ESTATÍSTICAS</a></div></section><nav id="pro-inhouse-tabs" class="pro-tabs" aria-label="Seções da página"><a href="#como-funciona" data-pro-tab="como-funciona">Visão geral</a><a href="#ranking-geral" data-pro-tab="ranking-geral">Ranking</a><a href="#divisoes" data-pro-tab="divisoes">Divisões</a><a href="#regras" data-pro-tab="regras">Regras</a><a href="#torneio" data-pro-tab="torneio">Torneio</a><a href="#estatisticas" data-pro-tab="estatisticas">Estatísticas existentes</a></nav><section id="ranking-geral" class="panel ih-section"><span class="eyebrow">TEMPORADAS · CLASSIFICAÇÃO OFICIAL</span><h2>RANKING <span>GERAL.</span></h2><p class="lead">Classificação da temporada, calculada com a mesma pontuação e os mesmos resultados do ranking oficial.</p><div class="filters"><label>TEMPORADA<select id="ih-rank-season"><option>Carregando...</option></select></label><label>BUSCAR JOGADOR<input id="ih-rank-search" type="search" placeholder="Nick do jogador"></label><button id="ih-rank-refresh" class="primary">ATUALIZAR</button></div><div id="ih-podium" class="pro-podium" aria-label="Três primeiros da temporada"></div><p id="ih-rank-status" role="status">Consultando ranking...</p><div class="table-scroll"><table><thead><tr><th>POS.</th><th>JOGADOR</th><th>PONTOS</th><th>JOGOS</th><th>V</th><th>D</th><th>WIN RATE</th><th>MVP</th></tr></thead><tbody id="ih-rank-rows"></tbody></table></div><div id="ih-rank-pages" class="ih-actions"></div><a class="ih-link" href="./ranking.html">Ranking detalhado, histórico e gestão →</a><details><summary>Como os pontos são calculados?</summary><div id="ih-rank-weights"></div><a href="./pontuacao.html">Consultar pontuação oficial →</a></details></section><section class="inhouse-how section ih-section" id="como-funciona" aria-labelledby="inhouse-how-title">
       <div class="inhouse-how-heading">
         <div>
           <div class="mini inhouse-how-kicker"><span aria-hidden="true">●</span> PRIMEIRA VEZ NO CMIM? · GUIA DO IN-HOUSE</div>
           <h2 id="inhouse-how-title">COMO FUNCIONA <span class="yellow">O IN-HOUSE?</span></h2>
-          <p>Da lista de jogadores à classificação oficial: todo mundo participa do draft, joga a série e constrói a história da temporada. Veja o caminho de uma partida dentro do CMIM.</p>
+          <p>Conheça o sistema competitivo do CMIM. Entre na comunidade, receba seu Tier, participe das listas, dispute séries e conquiste seu espaço no ranking geral.</p>
         </div>
         <a href="./fila.html" class="button primary inhouse-how-start">▶ COMEÇAR A JOGAR <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="inhouse-how-steps" aria-label="Seis etapas para participar do In-House">
+      <div class="inhouse-how-steps" aria-label="Oito etapas para participar do In-House">
         <article class="inhouse-how-step">
-          <div class="inhouse-how-step-top"><span class="inhouse-how-number">01</span><span class="inhouse-how-icon" aria-hidden="true">◈</span></div>
-          <h3>REÚNA A LISTA</h3>
-          <p>Com a lista combinada no WhatsApp, cada jogador clica em <strong>Jogar</strong>, escolhe a lane e confirma presença na fila. Para uma sala montada manualmente, use <strong>Entrar em sala pronta</strong>.</p>
-          <span class="inhouse-how-chip">10 JOGADORES · 5 POR TIME</span>
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">01</span><span class="inhouse-how-icon" aria-hidden="true">♧</span></div>
+          <h3>ENTRE NA COMUNIDADE</h3>
+          <p>Entre no <a href="https://chat.whatsapp.com/BpxO0ByWcTNH1ktkL1EvzM" target="_blank" rel="noopener noreferrer">grupo oficial do WhatsApp</a>, <a href="./conta.html">faça seu cadastro no site</a> e envie seu <strong>OP.GG para um ADM</strong>.</p>
+          <span class="inhouse-how-chip">CADASTRO · COMUNIDADE</span>
         </article>
         <article class="inhouse-how-step">
-          <div class="inhouse-how-step-top"><span class="inhouse-how-number">02</span><span class="inhouse-how-icon" aria-hidden="true">⇄</span></div>
-          <h3>FAÇA O DRAFT DOS TIMES</h3>
-          <p>Preencha os nicks por lane, escolha o formato de montagem dos times (como <strong>Snake, Alternado ou Aleatório</strong>) e selecione os jogadores até completar os dois elencos.</p>
-          <span class="inhouse-how-chip">CAPITÃES · DRAFT DE JOGADORES</span>
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">02</span><span class="inhouse-how-icon" aria-hidden="true">◆</span></div>
+          <h3>RECEBA SEU TIER</h3>
+          <p>O Conselho de Tier analisa seu elo e define seu <strong>Tier provisório</strong>. A cada <strong>15 dias</strong>, o conselho avalia sua gameplay e pode promover, manter ou rebaixar seu Tier.</p>
+          <span class="inhouse-how-chip">ELO · AVALIAÇÃO · TIER</span>
         </article>
         <article class="inhouse-how-step">
-          <div class="inhouse-how-step-top"><span class="inhouse-how-number">03</span><span class="inhouse-how-icon" aria-hidden="true">◷</span></div>
-          <h3>DEFINA A SÉRIE</h3>
-          <p>Escolha <strong>MD1, MD3 ou MD5</strong> e as regras de campeões: <strong>Normal, Fearless ou Ironman</strong>. Antes de avançar, decidam os lados: <b class="inhouse-blue">Time A = Blue Side</b> e <b class="inhouse-red">Time B = Red Side</b>.</p>
-          <span class="inhouse-how-chip">FORMATO · LADOS CONFIRMADOS</span>
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">03</span><span class="inhouse-how-icon" aria-hidden="true">☷</span></div>
+          <h3>PARTICIPE DAS LISTAS</h3>
+          <p>Entre no grupo exclusivo de listas (solicite o acesso a um ADM). Cada lista tem horário predefinido: <strong>copie a lista, coloque seu nome e Tier na lane desejada e envie novamente no grupo</strong>.</p>
+          <span class="inhouse-how-chip">LISTAS · LANES · HORÁRIOS</span>
         </article>
         <article class="inhouse-how-step">
-          <div class="inhouse-how-step-top"><span class="inhouse-how-number">04</span><span class="inhouse-how-icon" aria-hidden="true">♜</span></div>
-          <h3>ESCOLHA OS CAMPEÕES</h3>
-          <p>O site abre a Seleção de Campeões e disponibiliza os <strong>links de Blue Side, Red Side e espectador</strong>. Cada capitão controla os picks e bans do seu lado.</p>
-          <span class="inhouse-how-chip">PICKS · BANS · CAPITÃES</span>
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">04</span><span class="inhouse-how-icon" aria-hidden="true">◷</span></div>
+          <h3>COMPAREÇA AO DISCORD</h3>
+          <p>No horário definido pela lista, esteja presente no <a href="https://discord.gg/BPFBNENgQ" target="_blank" rel="noopener noreferrer">Discord oficial do CMIM</a>, pronto para jogar.</p>
+          <span class="inhouse-how-chip">PONTUALIDADE · DISCORD</span>
         </article>
         <article class="inhouse-how-step">
-          <div class="inhouse-how-step-top"><span class="inhouse-how-number">05</span><span class="inhouse-how-icon" aria-hidden="true">✓</span></div>
-          <h3>CONFIRME O RESULTADO</h3>
-          <p>Após cada jogo, <strong>os dois capitães informam o vencedor</strong>. O sistema só avança quando ambos registram o mesmo resultado. Se houver divergência, a próxima partida não é liberada automaticamente.</p>
-          <span class="inhouse-how-chip">DUPLA CONFIRMAÇÃO</span>
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">05</span><span class="inhouse-how-icon" aria-hidden="true">⚔</span></div>
+          <h3>DEFINIÇÃO DOS CAPITÃES</h3>
+          <p>Os dois jogadores da <strong>lane com elos mais equilibrados entre si</strong> serão os capitães responsáveis por montar as equipes.</p>
+          <span class="inhouse-how-chip">CAPITÃES · EQUILÍBRIO</span>
         </article>
         <article class="inhouse-how-step">
-          <div class="inhouse-how-step-top"><span class="inhouse-how-number">06</span><span class="inhouse-how-icon" aria-hidden="true">★</span></div>
-          <h3>APROVAÇÃO E PONTUAÇÃO</h3>
-          <p>Ao terminar a série, o <strong>ADM confere e aprova as partidas</strong>. Só depois disso os resultados entram no <strong>Ranking CMIM</strong> e nas estatísticas de campeões da temporada.</p>
-          <span class="inhouse-how-chip">ADM · RANKING · ESTATÍSTICAS</span>
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">06</span><span class="inhouse-how-icon" aria-hidden="true">⇄</span></div>
+          <h3>DRAFT DOS JOGADORES</h3>
+          <p>Igual à tradicional pelada de rua: os capitães escolhem os jogadores <strong>alternadamente, um de cada vez</strong>, até completar as duas equipes.</p>
+          <span class="inhouse-how-chip">DRAFT · ESCOLHAS ALTERNADAS</span>
+        </article>
+        <article class="inhouse-how-step">
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">07</span><span class="inhouse-how-icon" aria-hidden="true">♜</span></div>
+          <h3>DISPUTE A SÉRIE</h3>
+          <p>Com os times definidos, começa a disputa! As séries do In-House são disputadas em <strong>MD3 (melhor de três partidas)</strong>.</p>
+          <span class="inhouse-how-chip">5V5 · MD3 · COMPETITIVIDADE</span>
+        </article>
+        <article class="inhouse-how-step">
+          <div class="inhouse-how-step-top"><span class="inhouse-how-number">08</span><span class="inhouse-how-icon" aria-hidden="true">★</span></div>
+          <h3>CONQUISTE SEU RANKING</h3>
+          <p>Após o encerramento da série, os resultados são registrados e, após a aprovação, os pontos são contabilizados no <a href="#ranking-geral">Ranking Geral do CMIM</a>.</p>
+          <span class="inhouse-how-chip">PONTUAÇÃO · RANKING GERAL</span>
         </article>
       </div>
       <div class="inhouse-how-note">
@@ -60,7 +85,10 @@
         </div>
         <a href="#ranking-geral" class="inhouse-how-note-link">VER RANKING <span aria-hidden="true">→</span></a>
       </div>
+      <p class="inhouse-how-motto">Seu elo define onde você começa. <strong>Sua gameplay define até onde você chega.</strong></p>
       <div class="inhouse-how-footer">
+        <a class="button" href="https://chat.whatsapp.com/BpxO0ByWcTNH1ktkL1EvzM" target="_blank" rel="noopener noreferrer">ENTRAR NA COMUNIDADE ↗</a>
+        <a class="button" href="https://discord.gg/BPFBNENgQ" target="_blank" rel="noopener noreferrer">ACESSAR O DISCORD ↗</a>
         <a class="button primary" href="./fila.html">▶ JOGAR IN-HOUSE</a>
         <a class="button" href="#estatisticas">▥ VER ESTATÍSTICAS</a>
         <a class="inhouse-how-rules" href="./regulamento.html">LER REGULAMENTO COMPLETO <span aria-hidden="true">→</span></a>
